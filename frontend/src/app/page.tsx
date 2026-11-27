@@ -23,9 +23,17 @@ import {
   CreditCard,
   RefreshCw,
   ArrowRight,
-  X,
+  Smartphone,
+  Tablet,
+  Laptop,
+  Headphones,
 } from "lucide-react";
-import { Header, Footer, LoadingScreen, FloatingActions } from "@/components/common";
+import {
+  Header,
+  Footer,
+  LoadingScreen,
+  FloatingActions,
+} from "@/components/common";
 import { showToast } from "@/components/ui/toast-box";
 import type { HeroBannerItem } from "@/types";
 
@@ -34,7 +42,6 @@ import "swiper/css";
 import "swiper/css/pagination";
 import "swiper/css/navigation";
 import "swiper/css/effect-fade";
-
 
 /* ========================================================================
  * 2. HERO SLIDER — Banner Swiper chính (dữ liệu thật từ /api/banners)
@@ -47,14 +54,20 @@ interface HeroSliderProps {
 function HeroSlider({ banners = [] }: HeroSliderProps) {
   if (banners.length === 0) {
     return (
-      <section id="hero-section" className="relative w-full overflow-hidden select-none border-b border-black/10 dark:border-white/10">
+      <section
+        id="hero-section"
+        className="relative w-full overflow-hidden select-none border-b border-black/10 dark:border-white/10"
+      >
         <div className="w-full h-[360px] sm:h-[460px] bg-surfaceDark flex flex-col items-center justify-center text-center p-6">
           <div className="w-12 h-12 rounded-full bg-brandSage/20 border border-brandSage/40 flex items-center justify-center text-brandSage mb-4">
             <Sparkles className="w-6 h-6 animate-pulse" />
           </div>
-          <h2 className="text-xl sm:text-2xl font-bold text-textPrimary mb-2">MD Mobile Flagship Store</h2>
+          <h2 className="text-xl sm:text-2xl font-bold text-textPrimary mb-2">
+            MD Mobile Flagship Store
+          </h2>
           <p className="text-sm text-textSecondary max-w-md">
-            Hệ thống đang đồng bộ hóa các chương trình ưu đãi Flagship từ cơ sở dữ liệu.
+            Hệ thống đang đồng bộ hóa các chương trình ưu đãi Flagship từ cơ sở
+            dữ liệu.
           </p>
         </div>
       </section>
@@ -62,7 +75,10 @@ function HeroSlider({ banners = [] }: HeroSliderProps) {
   }
 
   return (
-    <section id="hero-section" className="relative w-full overflow-hidden select-none border-b border-black/10 dark:border-white/10">
+    <section
+      id="hero-section"
+      className="relative w-full overflow-hidden select-none border-b border-black/10 dark:border-white/10"
+    >
       <div className="relative w-full overflow-hidden group">
         <Swiper
           modules={[Autoplay, Pagination, Navigation, EffectFade]}
@@ -70,13 +86,24 @@ function HeroSlider({ banners = [] }: HeroSliderProps) {
           fadeEffect={{ crossFade: true }}
           speed={900}
           loop={banners.length > 1}
-          autoplay={{ delay: 5000, disableOnInteraction: false, pauseOnMouseEnter: true }}
-          pagination={{ clickable: true, bulletClass: "custom-bullet", bulletActiveClass: "custom-bullet-active" }}
+          autoplay={{
+            delay: 5000,
+            disableOnInteraction: false,
+            pauseOnMouseEnter: true,
+          }}
+          pagination={{
+            clickable: true,
+            bulletClass: "custom-bullet",
+            bulletActiveClass: "custom-bullet-active",
+          }}
           navigation={true}
           className="w-full h-[460px] sm:h-[540px] md:h-[620px] lg:h-[680px] xl:h-[720px]"
         >
           {banners.map((banner) => (
-            <SwiperSlide key={banner.id} className="relative w-full h-full bg-[var(--bg-primary)]">
+            <SwiperSlide
+              key={banner.id}
+              className="relative w-full h-full bg-[var(--bg-primary)]"
+            >
               <div className="relative w-full h-full">
                 <Image
                   src={banner.image}
@@ -89,7 +116,9 @@ function HeroSlider({ banners = [] }: HeroSliderProps) {
 
                 {/* Dark overlay gradients for readability */}
                 <div className="absolute inset-0 bg-gradient-to-t from-[var(--bg-primary)] via-[var(--bg-primary)]/50 to-transparent md:bg-gradient-to-r md:from-[var(--bg-primary)]/90 md:via-[var(--bg-primary)]/60 md:to-transparent" />
-                <div className={`absolute inset-0 bg-gradient-to-br ${banner.accentColor} mix-blend-screen pointer-events-none`} />
+                <div
+                  className={`absolute inset-0 bg-gradient-to-br ${banner.accentColor} mix-blend-screen pointer-events-none`}
+                />
 
                 {/* Content */}
                 <div className="max-w-7xl mx-auto h-full px-6 sm:px-10 md:px-16 lg:px-20 flex flex-col justify-end md:justify-center relative z-10 pb-14 md:pb-0">
@@ -130,18 +159,37 @@ function HeroSlider({ banners = [] }: HeroSliderProps) {
  * ======================================================================== */
 
 const BRANDS = [
-  { name: "APPLE AUTHORIZED", color: "#7F9C8B", border: "hover:border-brandSage" },
-  { name: "SAMSUNG GALAXY", color: "#688574", border: "hover:border-brandSage" },
+  {
+    name: "APPLE AUTHORIZED",
+    color: "#7F9C8B",
+    border: "hover:border-brandSage",
+  },
+  {
+    name: "SAMSUNG GALAXY",
+    color: "#688574",
+    border: "hover:border-brandSage",
+  },
   { name: "XIAOMI LEICA", color: "#D87D56", border: "hover:border-brandClay" },
-  { name: "OPPO FIND SERIES", color: "#7F9C8B", border: "hover:border-brandSage" },
+  {
+    name: "OPPO FIND SERIES",
+    color: "#7F9C8B",
+    border: "hover:border-brandSage",
+  },
   { name: "VIVO ZEISS", color: "#688574", border: "hover:border-brandSage" },
   { name: "REALME GT PRO", color: "#D87D56", border: "hover:border-brandClay" },
-  { name: "ASUS ROG PHONE", color: "#D87D56", border: "hover:border-brandClay" },
+  {
+    name: "ASUS ROG PHONE",
+    color: "#D87D56",
+    border: "hover:border-brandClay",
+  },
 ];
 
 function BrandMarquee() {
   return (
-    <section id="brand-marquee-section" className="py-8 border-y border-black/10 dark:border-white/10 bg-surfaceDark/40 marquee-container overflow-hidden relative select-none">
+    <section
+      id="brand-marquee-section"
+      className="py-8 border-y border-black/10 dark:border-white/10 bg-surfaceDark/40 marquee-container overflow-hidden relative select-none"
+    >
       <div className="max-w-container mx-auto px-4 mb-3.5 flex items-center justify-between">
         <span className="text-xs font-mono uppercase tracking-[0.2em] text-textSecondary">
           Đối tác Flagship ủy quyền chính thức tại Việt Nam
@@ -160,7 +208,10 @@ function BrandMarquee() {
                 key={`${copy}-${idx}`}
                 className={`brand-pill group glass-card px-8 py-3 rounded-2xl flex items-center gap-3 cursor-pointer transition-all duration-300 hover:scale-105 ${b.border}`}
               >
-                <span className="w-2.5 h-2.5 rounded-full" style={{ backgroundColor: b.color }} />
+                <span
+                  className="w-2.5 h-2.5 rounded-full"
+                  style={{ backgroundColor: b.color }}
+                />
                 <span className="font-display font-bold text-sm tracking-wider text-textSecondary group-hover:text-textPrimary transition-colors">
                   {b.name}
                 </span>
@@ -196,7 +247,8 @@ const BENTO_CARDS = [
     highlightColor: "text-brandSage",
     title: "Chuyên Viên Kỹ Thuật Giao Tận Tay",
     desc: "Hỗ trợ sao chép dữ liệu, dán kính Sapphire và cài đặt bảo mật tại nhà hoặc văn phòng.",
-    footer: "● Thời gian trung bình: 74 phút • Miễn phí bảo hiểm vận chuyển 100%",
+    footer:
+      "● Thời gian trung bình: 74 phút • Miễn phí bảo hiểm vận chuyển 100%",
   },
   {
     col: "col-span-12 sm:col-span-6 lg:col-span-3",
@@ -239,23 +291,31 @@ const BENTO_CARDS = [
 function BentoSection() {
   const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
     const rect = e.currentTarget.getBoundingClientRect();
-    e.currentTarget.style.setProperty("--mouse-x", `${e.clientX - rect.left}px`);
+    e.currentTarget.style.setProperty(
+      "--mouse-x",
+      `${e.clientX - rect.left}px`,
+    );
     e.currentTarget.style.setProperty("--mouse-y", `${e.clientY - rect.top}px`);
   };
 
   return (
-    <section id="vip-bento-section" className="py-20 max-w-container mx-auto px-4 select-none">
+    <section
+      id="vip-bento-section"
+      className="py-20 max-w-container mx-auto px-4 select-none"
+    >
       <div className="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-4">
         <div>
           <div className="inline-flex items-center gap-2 glass-pill px-3.5 py-1 text-xs font-mono uppercase tracking-widest text-brandSage mb-3">
             <span>ĐẶC QUYỀN THƯỢNG LƯU // AETHER CARE+</span>
           </div>
           <h2 className="font-display font-extrabold text-3xl md:text-5xl tracking-tight text-textPrimary">
-            Vì Sao <span className="text-aurora">Hơn 250.000+</span> Tín Đồ Chọn MD Mobile?
+            Vì Sao <span className="text-aurora">Hơn 250.000+</span> Tín Đồ Chọn
+            MD Mobile?
           </h2>
         </div>
         <p className="text-textSecondary max-w-md text-sm">
-          Di chuột lên từng ô để cảm nhận hiệu ứng ánh sáng Spotlight 3D. Mọi chiếc máy bán ra đều kèm chứng nhận số hóa.
+          Di chuột lên từng ô để cảm nhận hiệu ứng ánh sáng Spotlight 3D. Mọi
+          chiếc máy bán ra đều kèm chứng nhận số hóa.
         </p>
       </div>
 
@@ -276,7 +336,9 @@ function BentoSection() {
               </div>
 
               <div className="relative z-10 my-auto">
-                <div className={`font-price font-bold text-3xl md:text-5xl tracking-tight ${card.highlightColor}`}>
+                <div
+                  className={`font-price font-bold text-3xl md:text-5xl tracking-tight ${card.highlightColor}`}
+                >
                   {card.highlight}
                 </div>
                 <h3 className="font-display font-bold text-lg md:text-xl mt-1.5 text-textPrimary">
@@ -301,389 +363,147 @@ function BentoSection() {
 }
 
 /* ========================================================================
- * 5. FLASH SALE SECTION — Khung Flash Sale giờ vàng (Chờ tích hợp sản phẩm)
+ * 5. CATEGORY SHOWCASE SECTIONS — 4 Khung Danh Mục: iPhone, iPad, Laptop, Phụ kiện
+ *    (Khung UI chuẩn bị sẵn, giữ nguyên tông màu Nordic Sage & Clay của web)
  * ======================================================================== */
 
-function FlashSaleSection() {
-  const [timeLeft, setTimeLeft] = useState(4 * 3600 + 48 * 60 + 59);
+const HOME_SHOWCASE_CATEGORIES = [
+  {
+    id: "iphone",
+    title: "iPhone",
+    href: "/products?category=iphone",
+    icon: Smartphone,
+  },
+  {
+    id: "ipad",
+    title: "iPad",
+    href: "/products?category=ipad",
+    icon: Tablet,
+  },
+  {
+    id: "laptop",
+    title: "Laptop",
+    href: "/products?category=laptop",
+    icon: Laptop,
+  },
+  {
+    id: "accessories",
+    title: "Phụ kiện",
+    href: "/products?category=accessories",
+    icon: Headphones,
+  },
+];
 
-  useEffect(() => {
-    const timer = setInterval(() => {
-      setTimeLeft((prev) => (prev > 0 ? prev - 1 : 17339));
-    }, 1000);
-    return () => clearInterval(timer);
-  }, []);
-
-  const hours = String(Math.floor(timeLeft / 3600)).padStart(2, "0");
-  const minutes = String(Math.floor((timeLeft % 3600) / 60)).padStart(2, "0");
-  const seconds = String(timeLeft % 60).padStart(2, "0");
-
+function CategoryShowcaseSections() {
   return (
-    <section id="flash-sale-section" className="py-12 max-w-container mx-auto px-4 select-none">
-      <div className="rounded-[32px] p-[2px] bg-gradient-to-r from-brandClay via-brandSage to-brandClay shadow-[0_25px_90px_-15px_rgba(216,125,86,0.22)]">
-        <div className="rounded-[30px] bg-surfaceDark/95 backdrop-blur-3xl p-6 md:p-10 relative overflow-hidden">
-          <div className="absolute -top-24 -right-24 w-96 h-96 rounded-full bg-brandClay/15 blur-[110px] pointer-events-none" />
-
-          {/* Header & Flip Clock */}
-          <div className="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-6 mb-8 pb-6 border-b border-black/10 dark:border-white/10">
-            <div>
-              <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-brandClay/15 border border-brandClay/30 text-brandClay text-xs font-mono font-bold uppercase mb-2">
-                <span className="w-2 h-2 rounded-full bg-brandClay animate-ping" />
-                DEAL CHỚP NHOÁNG MỖI NGÀY
+    <section
+      id="featured-section"
+      className="py-12 w-full max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 space-y-10 select-none"
+    >
+      {HOME_SHOWCASE_CATEGORIES.map((category) => {
+        const Icon = category.icon;
+        return (
+          <div
+            key={category.id}
+            id={`category-frame-${category.id}`}
+            className="rounded-3xl border border-[var(--header-border)] overflow-hidden bg-surfaceDark shadow-md transition-colors duration-300"
+          >
+            {/* Thanh tiêu đề trên cùng: Gradient màu chủ đạo Clay & Sage + Nút Xem thêm */}
+            <div className="w-full px-6 py-4 sm:py-4.5 bg-gradient-to-r from-brandClay via-[#B8846E] to-brandSage flex items-center justify-between gap-4">
+              <div className="flex items-center gap-3">
+                <Icon className="w-6 h-6 text-white shrink-0 drop-shadow-xs" />
+                <h2 className="font-display font-extrabold text-xl sm:text-2xl text-white tracking-tight drop-shadow-xs">
+                  {category.title}
+                </h2>
               </div>
-              <h2 className="font-display font-extrabold text-3xl md:text-4xl text-textPrimary flex items-center gap-3">
-                <span>FLASH SALE GIỜ VÀNG</span>
-                <span className="text-sunset">— Giảm Đến 9 Triệu</span>
-              </h2>
+
+              <Link
+                href={category.href}
+                className="inline-flex items-center gap-1.5 px-5 py-2 rounded-full bg-white text-[#141715] hover:bg-brandSand font-display font-bold text-xs sm:text-sm shadow-sm hover:scale-[1.03] active:scale-[0.98] transition-all shrink-0"
+              >
+                <span>Xem thêm</span>
+                <ChevronRight className="w-4 h-4 text-brandClay" />
+              </Link>
             </div>
 
-            <div className="flex items-center gap-3">
-              <span className="text-xs font-mono uppercase tracking-wider text-textSecondary mr-2">
-                Kết thúc sau:
-              </span>
-              {[
-                { val: hours, lbl: "Giờ" },
-                { val: minutes, lbl: "Phút" },
-                { val: seconds, lbl: "Giây", isPulse: true },
-              ].map((item, i) => (
-                <React.Fragment key={i}>
-                  {i > 0 && <span className="font-price font-bold text-2xl text-brandClay">:</span>}
-                  <div className={`flip-unit glass-card px-3.5 py-2 rounded-2xl text-center border min-w-[62px] ${item.isPulse ? "border-brandClay/50 bg-brandClay/10" : "border-black/15 dark:border-white/20"}`}>
-                    <div className={`font-price font-bold text-2xl md:text-3xl ${item.isPulse ? "text-brandClay flip-card-pulse" : "text-textPrimary"}`}>
-                      {item.val}
-                    </div>
-                    <div className={`text-[10px] font-mono uppercase ${item.isPulse ? "text-brandClay font-semibold" : "text-textSecondary"}`}>
-                      {item.lbl}
+            {/* Lưới 5 cột khung sản phẩm chờ sẵn (1 hàng 5 thẻ rộng rãi chuẩn Flagship) */}
+            <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 divide-x divide-y lg:divide-y-0 divide-[var(--header-border)]">
+              {Array.from({ length: 5 }).map((_, cardIndex) => (
+                <article
+                  key={cardIndex}
+                  className="group p-4 sm:p-5 lg:p-6 flex flex-col justify-between bg-surfaceDark hover:bg-brandSage/[0.04] transition-colors"
+                >
+                  {/* Nhãn % giảm giá góc trên bên phải */}
+                  <div className="flex justify-end mb-3.5">
+                    <div className="px-3 py-1.5 rounded-full bg-brandClay/15 border border-brandClay/30 flex items-center justify-center">
+                      <div className="h-3 w-14 rounded bg-brandClay/40" />
                     </div>
                   </div>
-                </React.Fragment>
+
+                  {/* Khung ảnh sản phẩm */}
+                  <div className="relative h-48 sm:h-56 lg:h-60 rounded-2xl bg-textPrimary/[0.03] border border-dashed border-brandSage/30 flex flex-col items-center justify-center gap-2.5 mb-5 group-hover:border-brandSage/60 transition-colors">
+                    <div className="w-16 h-16 rounded-2xl bg-brandSage/10 border border-brandSage/20 flex items-center justify-center text-brandSage/60">
+                      <Icon className="w-8 h-8" />
+                    </div>
+                    <span className="text-xs font-mono uppercase tracking-wider text-textSecondary/70">
+                      Khung {category.title}
+                    </span>
+                  </div>
+
+                  {/* Khung tên sản phẩm (2 dòng) */}
+                  <div className="space-y-2 mb-5">
+                    <div className="h-4.5 w-11/12 rounded bg-textPrimary/12" />
+                    <div className="h-4 w-3/4 rounded bg-textPrimary/[0.07]" />
+                  </div>
+
+                  {/* Khung giá bán & trả góp ở đáy thẻ */}
+                  <div className="pt-3.5 border-t border-[var(--header-border)] flex items-end justify-between gap-2">
+                    {/* Cột trái: Giá giảm & giá gốc */}
+                    <div className="space-y-2">
+                      <div className="h-5 w-24 rounded bg-brandClay/25" />
+                      <div className="h-3.5 w-16 rounded bg-textSecondary/20" />
+                    </div>
+
+                    {/* Cột phải: Trả trước */}
+                    <div className="space-y-2 text-right">
+                      <div className="h-3 w-16 rounded bg-textSecondary/15 ml-auto" />
+                      <div className="h-4 w-20 rounded bg-brandSage/25 ml-auto" />
+                    </div>
+                  </div>
+                </article>
               ))}
             </div>
           </div>
-
-          {/* Khung sản phẩm Flash Sale (Placeholder Frame) */}
-          <div className="relative z-10 py-16 px-6 rounded-2xl border-2 border-dashed border-black/15 dark:border-white/15 bg-black/[0.02] dark:bg-white/[0.02] flex flex-col items-center justify-center text-center">
-            <div className="w-12 h-12 rounded-2xl bg-brandClay/10 border border-brandClay/20 flex items-center justify-center text-brandClay mb-3">
-              <Sparkles className="w-6 h-6 animate-pulse" />
-            </div>
-            <h3 className="font-display font-bold text-lg text-textPrimary">Khung Sản Phẩm Flash Sale</h3>
-            <p className="text-xs font-mono text-textSecondary mt-1 max-w-md">
-              Khu vực khung chờ sẵn — danh sách các sản phẩm deal giờ vàng sẽ được hiển thị tại đây khi bạn cần.
-            </p>
-          </div>
-        </div>
-      </div>
+        );
+      })}
     </section>
   );
 }
 
 /* ========================================================================
- * 6. FEATURED PRODUCTS — Khung Siêu Phẩm Nổi Bật (Chờ tích hợp sản phẩm)
- * ======================================================================== */
-
-const PRODUCT_CATEGORIES = [
-  { id: "all", label: "Tất Cả Siêu Phẩm" },
-  { id: "newest", label: "Mới Ra Mắt" },
-  { id: "bestseller", label: "Bán Chạy Nhất" },
-  { id: "camera", label: "Chuyên Gia Nhiếp Ảnh" },
-  { id: "gaming", label: "Quái Vật Gaming" },
-  { id: "value", label: "Giá Tốt Nhất" },
-];
-
-function FeaturedProductsSection() {
-  const [activeTab, setActiveTab] = useState("all");
-
-  return (
-    <section id="featured-section" className="py-20 max-w-container mx-auto px-4 select-none">
-      <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
-        <div>
-          <div className="inline-flex items-center gap-2 glass-pill px-3.5 py-1 text-xs font-mono uppercase tracking-widest text-brandSage mb-3">
-            <span>BỘ SƯU TẬP 2026 // CURATED FLAGSHIPS</span>
-          </div>
-          <h2 className="font-display font-extrabold text-3xl md:text-5xl tracking-tight text-textPrimary">
-            Siêu Phẩm <span className="text-aurora">Đáng Sở Hữu Nhất</span>
-          </h2>
-        </div>
-        <div id="product-tabs-container" className="relative glass-pill p-1.5 inline-flex items-center self-start lg:self-auto overflow-x-auto no-scrollbar max-w-full">
-          {PRODUCT_CATEGORIES.map((cat) => (
-            <button
-              key={cat.id}
-              onClick={() => setActiveTab(cat.id)}
-              className={`relative z-10 px-5 py-2 rounded-full text-xs font-display font-bold tracking-wide transition-all ${
-                activeTab === cat.id
-                  ? "bg-brandSage text-white shadow-lg"
-                  : "text-textSecondary hover:text-textPrimary"
-              }`}
-            >
-              {cat.label}
-            </button>
-          ))}
-        </div>
-      </div>
-
-      {/* Khung danh sách sản phẩm nổi bật (Placeholder Frame) */}
-      <div className="py-20 px-6 rounded-3xl border-2 border-dashed border-black/15 dark:border-white/15 bg-black/[0.02] dark:bg-white/[0.02] flex flex-col items-center justify-center text-center">
-        <div className="w-14 h-14 rounded-2xl bg-brandSage/10 border border-brandSage/20 flex items-center justify-center text-brandSage mb-3">
-          <Sparkles className="w-7 h-7 animate-pulse" />
-        </div>
-        <h3 className="font-display font-bold text-xl text-textPrimary">Khung Danh Sách Sản Phẩm</h3>
-        <p className="text-xs font-mono text-textSecondary mt-1.5 max-w-md">
-          Khu vực khung chờ sẵn — danh mục và lưới thẻ sản phẩm Flagship sẽ được tích hợp tại đây khi bạn cần.
-        </p>
-      </div>
-    </section>
-  );
-}
-
-/* ========================================================================
- * 7. TRADE-IN SECTION — Thu Cũ Đổi Mới & Trả Góp 0%
- * ======================================================================== */
-
-function TradeInSection() {
-  const [isModalOpen, setIsModalOpen] = useState(false);
-  const [selectedValuation, setSelectedValuation] = useState(24500000);
-  const totalValuation = selectedValuation + 5000000;
-
-  const handleConfirmTradeIn = () => {
-    setIsModalOpen(false);
-    showToast("Đặt lịch thu máy thành công!", `Kỹ thuật viên VIP sẽ liên hệ thẩm định tận nơi. Giá dự kiến: ${totalValuation.toLocaleString("vi-VN")}₫`);
-  };
-
-  return (
-    <>
-      <section id="trade-in-section" className="py-16 max-w-container mx-auto px-4 select-none">
-        <div className="grid grid-cols-12 gap-6">
-          {/* Card 1: Thu Cũ */}
-          <div
-            className="col-span-12 lg:col-span-6 rounded-[28px] p-8 md:p-10 border border-black/10 dark:border-white/15 flex flex-col justify-between min-h-[340px]"
-            style={{ background: "linear-gradient(135deg, rgba(216,125,86,0.22) 0%, var(--bg-surface) 60%, rgba(127,156,139,0.18) 100%)" }}
-          >
-            <div className="space-y-3 max-w-md">
-              <span className="px-3.5 py-1 rounded-full text-xs font-mono font-bold bg-brandClay/20 text-brandClay border border-brandClay/40">
-                THU CŨ ĐỔI MỚI AI 30 GIÂY
-              </span>
-              <h3 className="font-display font-extrabold text-3xl md:text-4xl leading-tight text-textPrimary">
-                Lên Đời Siêu Phẩm <br />
-                <span className="text-sunset">Trợ Giá Đến 5 Triệu</span>
-              </h3>
-              <p className="text-sm text-textSecondary leading-relaxed">
-                Chấp nhận mọi tình trạng máy cũ. Thẩm định AI trong 30 giây, trừ trực tiếp vào giá máy mới.
-              </p>
-            </div>
-
-            <div className="pt-6 flex items-center gap-4">
-              <button
-                onClick={() => setIsModalOpen(true)}
-                className="px-6 py-3.5 rounded-full bg-brandClay hover:bg-brandClayHover text-white font-display font-bold text-xs uppercase tracking-wider shadow-lg shadow-brandClay/20 hover:scale-105 transition-all"
-              >
-                Định Giá Máy Cũ Ngay →
-              </button>
-            </div>
-          </div>
-
-          {/* Card 2: Trả Góp */}
-          <div
-            className="col-span-12 lg:col-span-6 rounded-[28px] p-8 md:p-10 border border-black/10 dark:border-white/15 flex flex-col justify-between min-h-[340px]"
-            style={{ background: "linear-gradient(135deg, rgba(127,156,139,0.22) 0%, var(--bg-surface) 60%, rgba(216,125,86,0.15) 100%)" }}
-          >
-            <div className="space-y-3 max-w-md">
-              <span className="px-3.5 py-1 rounded-full text-xs font-mono font-bold bg-brandSage/20 text-brandSage border border-brandSage/40">
-                TÀI CHÍNH LINH HOẠT VIP
-              </span>
-              <h3 className="font-display font-extrabold text-3xl md:text-4xl leading-tight text-textPrimary">
-                Trả Trước <span className="text-aurora">0 Đồng</span> <br />
-                Kỳ Hạn Đến 24 Tháng
-              </h3>
-              <p className="text-sm text-textSecondary leading-relaxed">
-                Duyệt hồ sơ tự động bằng CCCD gắn chip trong 60 giây. 0% lãi suất qua 32 ngân hàng đối tác.
-              </p>
-            </div>
-
-            <div className="pt-6 flex items-center gap-4">
-              <a
-                href="#featured-section"
-                className="px-6 py-3.5 rounded-full bg-brandSage hover:bg-brandSageHover text-white font-display font-bold text-xs uppercase tracking-wider shadow-lg shadow-brandSage/20 hover:scale-105 transition-all"
-              >
-                Tính Khoản Trả Hàng Tháng →
-              </a>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Trade-in AI Estimator Modal */}
-      {isModalOpen && (
-        <div className="fixed inset-0 z-[300] bg-black/75 backdrop-blur-md flex items-center justify-center p-4">
-          <div className="glass-card rounded-[28px] max-w-lg w-full p-8 border border-black/10 dark:border-white/20 space-y-5 relative bg-[var(--bg-surface)] shadow-2xl">
-            <button
-              onClick={() => setIsModalOpen(false)}
-              className="absolute top-5 right-5 w-8 h-8 rounded-full glass-card flex items-center justify-center text-textSecondary hover:text-textPrimary"
-            >
-              <X className="w-4 h-4" />
-            </button>
-            <div className="text-xs font-mono uppercase tracking-widest text-brandSage">
-              CHẨN ĐOÁN GIÁ THU CŨ AI 30 GIÂY
-            </div>
-            <h3 className="font-display font-extrabold text-2xl text-textPrimary">
-              Định Giá Máy Cũ Của Bạn
-            </h3>
-            <div className="space-y-2">
-              <label className="block text-xs font-mono text-textSecondary">
-                Chọn dòng máy đang sử dụng:
-              </label>
-              <select
-                value={selectedValuation}
-                onChange={(e) => setSelectedValuation(Number(e.target.value))}
-                className="w-full h-12 rounded-xl bg-surfaceDark border border-black/10 dark:border-white/15 px-4 text-sm text-textPrimary focus:outline-none focus:border-brandSage"
-              >
-                <option value={24500000}>iPhone 15 Pro Max 256GB (Thu tới 24.500.000₫ + Trợ giá 5Tr)</option>
-                <option value={21000000}>Samsung Galaxy S24 Ultra (Thu tới 21.000.000₫ + Trợ giá 5Tr)</option>
-                <option value={16500000}>Xiaomi 14 Ultra 5G (Thu tới 16.500.000₫ + Trợ giá 4Tr)</option>
-                <option value={14800000}>OPPO Find X7 Ultra (Thu tới 14.800.000₫ + Trợ giá 4Tr)</option>
-              </select>
-            </div>
-            <div className="p-4 rounded-2xl bg-brandSage/10 border border-brandSage/30 flex items-center justify-between">
-              <div>
-                <div className="text-xs text-textSecondary">Tổng giá trị thu + trợ giá dự kiến:</div>
-                <div className="font-price font-bold text-2xl text-brandSage mt-0.5">
-                  {totalValuation.toLocaleString("vi-VN")}₫
-                </div>
-              </div>
-              <span className="px-3 py-1 rounded-full text-xs font-mono bg-brandSage/20 text-brandSage">
-                Nhận tiền ngay
-              </span>
-            </div>
-            <button
-              onClick={handleConfirmTradeIn}
-              className="w-full h-12 py-3 rounded-full bg-brandClay hover:bg-brandClayHover text-white font-display font-bold text-sm transition-opacity"
-            >
-              Đặt Lịch Kỹ Thuật Viên Thu Tận Nhà
-            </button>
-          </div>
-        </div>
-      )}
-    </>
-  );
-}
-
-/* ========================================================================
- * 8. NEED ACCORDION — Chọn theo nhu cầu
- * ======================================================================== */
-
-const NEEDS = [
-  {
-    id: 0,
-    code: "01 // PHOTOGRAPHY",
-    badge: "200MP LEICA / ZEISS",
-    badgeColor: "text-brandClay",
-    title: "Nhiếp Ảnh & Quay Phim 8K",
-    desc: "Cảm biến 1-inch, chống rung Gimbal OIS và màu film điện ảnh chân thực cho nhà sáng tạo.",
-    suggest: "Xiaomi 15 Ultra • iPhone 16 Pro Max",
-    bg: "radial-gradient(circle at 70% 30%, rgba(216,125,86,0.35), var(--bg-surface) 75%)",
-  },
-  {
-    id: 1,
-    code: "02 // GAMING",
-    badge: "144HZ + TẢN NHIỆT KHÍ",
-    badgeColor: "text-brandSage",
-    title: "Hardcore Gaming Không Giật Lag",
-    desc: "Tản nhiệt buồng hơi 3D, phím trigger siêu âm và khung hình khóa cứng 144FPS suốt 6 giờ.",
-    suggest: "ROG Phone 9 Pro • RedMagic 9S Pro",
-    bg: "radial-gradient(circle at 70% 30%, rgba(127,156,139,0.35), var(--bg-surface) 75%)",
-  },
-  {
-    id: 2, 
-    code: "03 // EXECUTIVE AI",
-    badge: "BẢO MẬT DOANH NHÂN",
-    badgeColor: "text-brandClay",
-    title: "Doanh Nhân & Trợ Lý AI",
-    desc: "Dịch thuật cuộc gọi trực tiếp 42 ngôn ngữ, tóm tắt họp bằng AI và khung Titan siêu bền.",
-    suggest: "Galaxy Z Fold6 • Galaxy S25 Ultra",
-    bg: "radial-gradient(circle at 70% 30%, rgba(216,125,86,0.28), var(--bg-surface) 75%)",
-  },
-  {
-    id: 3,
-    code: "04 // BATTERY LIFE",
-    badge: "6.500MAH + 120W",
-    badgeColor: "text-brandSage",
-    title: "Pin 3 Ngày & Sạc Siêu Tốc",
-    desc: "Công nghệ pin Silicon-Carbon thế hệ mới siêu mỏng, sạc đầy 100% chỉ trong 17 phút.",
-    suggest: "Vivo X200 Pro • OPPO Find X8 Pro",
-    bg: "radial-gradient(circle at 70% 30%, rgba(127,156,139,0.28), var(--bg-surface) 75%)",
-  },
-];
-
-function NeedAccordionSection() {
-  const [activeNeed, setActiveNeed] = useState(0);
-
-  return (
-    <section className="py-20 max-w-container mx-auto px-4 select-none">
-      <div className="mb-10">
-        <div className="inline-flex items-center gap-2 glass-pill px-3.5 py-1 text-xs font-mono uppercase tracking-widest text-brandSage mb-3">
-          <span>CÁ NHÂN HÓA TRẢI NGHIỆM // AI ADVISOR</span>
-        </div>
-        <h2 className="font-display font-extrabold text-3xl md:text-5xl tracking-tight text-textPrimary">
-          Chọn Máy Theo <span className="text-aurora">Đúng Chất Của Bạn</span>
-        </h2>
-      </div>
-
-      <div className="flex flex-col lg:flex-row gap-4 h-auto lg:h-[380px]">
-        {NEEDS.map((item) => (
-          <div
-            key={item.id}
-            onClick={() => setActiveNeed(item.id)}
-            onMouseEnter={() => setActiveNeed(item.id)}
-            className={`need-accordion-card relative rounded-[24px] overflow-hidden border border-black/10 dark:border-white/15 p-7 flex flex-col justify-between cursor-pointer min-h-[240px] transition-all duration-500 ${
-              activeNeed === item.id ? "active-need" : ""
-            }`}
-            style={{ background: item.bg }}
-          >
-            <div className="relative z-10 flex items-center justify-between">
-              <span className="px-3 py-1 rounded-full text-xs font-mono bg-black/5 dark:bg-white/10 text-textPrimary">
-                {item.code}
-              </span>
-              <span className={`font-mono text-xs ${item.badgeColor}`}>
-                {item.badge}
-              </span>
-            </div>
-
-            <div className="relative z-10 space-y-2">
-              <h3 className="font-display font-extrabold text-2xl md:text-3xl text-textPrimary">
-                {item.title}
-              </h3>
-              <p className="text-sm text-textSecondary max-w-md">{item.desc}</p>
-              <div className="pt-2 text-xs font-mono text-brandSage">
-                Gợi ý: {item.suggest}
-              </div>
-            </div>
-          </div>
-        ))}
-      </div>
-    </section>
-  );
-}
-
-/* ========================================================================
- * 9. ARTICLES SECTION — Tạp chí công nghệ MD Journal
+ * 6. ARTICLES SECTION — Tạp chí công nghệ MD Journal
  * ======================================================================== */
 
 const ARTICLES = [
   {
-    title: "Vì sao tiến trình 3nm thế hệ thứ 2 thay đổi hoàn toàn nhiếp ảnh điện toán?",
+    title:
+      "Vì sao tiến trình 3nm thế hệ thứ 2 thay đổi hoàn toàn nhiếp ảnh điện toán?",
     category: "Phân tích phần cứng",
     date: "12 Tháng 05, 2026 • 6 phút đọc",
     tag: "3nm NPU",
     color: "from-brandSage/60 via-surfaceDark to-brandClay/40",
   },
   {
-    title: "Đọ sức Zoom quang 10X tại Sài Gòn về đêm: Khi Flagship vượt qua máy ảnh Mirrorless",
+    title:
+      "Đọ sức Zoom quang 10X tại Sài Gòn về đêm: Khi Flagship vượt qua máy ảnh Mirrorless",
     category: "Nhiếp ảnh di động",
     date: "09 Tháng 05, 2026 • 8 phút đọc",
     tag: "200MP PERISCOPE",
     color: "from-brandClay/60 via-surfaceDark to-brandSage/40",
   },
   {
-    title: "Bí mật đằng sau viên pin Silicon-Carbon 6.000mAh trong thân máy mỏng chỉ 8.1mm",
+    title:
+      "Bí mật đằng sau viên pin Silicon-Carbon 6.000mAh trong thân máy mỏng chỉ 8.1mm",
     category: "Công nghệ Pin",
     date: "04 Tháng 05, 2026 • 5 phút đọc",
     tag: "6.000mAh Si-C",
@@ -704,7 +524,12 @@ function ArticlesSection() {
           </h3>
         </div>
         <button
-          onClick={() => showToast("MD Journal", "Toàn bộ bài viết chuyên sâu đang được đồng bộ hóa.")}
+          onClick={() =>
+            showToast(
+              "MD Journal",
+              "Toàn bộ bài viết chuyên sâu đang được đồng bộ hóa.",
+            )
+          }
           className="text-xs font-mono uppercase tracking-wider text-brandSage hover:text-brandClay hover:underline flex items-center gap-1 transition-colors"
         >
           <span>Xem tất cả bài viết</span>
@@ -720,7 +545,9 @@ function ArticlesSection() {
             className="col-span-12 md:col-span-4 glass-card rounded-[24px] overflow-hidden group cursor-pointer flex flex-col justify-between border border-black/10 dark:border-white/10 hover:-translate-y-1 transition-all"
           >
             <div className="h-48 overflow-hidden relative bg-[var(--bg-surface)]">
-              <div className={`w-full h-full bg-gradient-to-br ${article.color} flex items-center justify-center transition-transform duration-700 ease-expo group-hover:scale-110`}>
+              <div
+                className={`w-full h-full bg-gradient-to-br ${article.color} flex items-center justify-center transition-transform duration-700 ease-expo group-hover:scale-110`}
+              >
                 <span className="font-price font-bold text-xl text-white px-4 py-2 rounded-2xl glass-card border border-white/20">
                   {article.tag}
                 </span>
@@ -732,14 +559,18 @@ function ArticlesSection() {
 
             <div className="p-6 flex-1 flex flex-col justify-between">
               <div>
-                <div className="text-xs font-mono text-textSecondary mb-2">{article.date}</div>
+                <div className="text-xs font-mono text-textSecondary mb-2">
+                  {article.date}
+                </div>
                 <h4 className="font-display font-bold text-base md:text-lg group-hover:text-brandSage transition-colors text-textPrimary line-clamp-2">
                   {article.title}
                 </h4>
               </div>
               <div className="pt-4 mt-4 border-t border-black/10 dark:border-white/10 text-xs font-semibold text-brandSage flex items-center justify-between">
                 <span>Đọc bài phân tích</span>
-                <span className="transition-transform group-hover:translate-x-1">→</span>
+                <span className="transition-transform group-hover:translate-x-1">
+                  →
+                </span>
               </div>
             </div>
           </article>
@@ -772,16 +603,20 @@ export default function HomePage() {
         if (!res.ok) return;
         const json = await res.json();
         if (json.success && Array.isArray(json.data) && json.data.length > 0) {
-          const mapped: HeroBannerItem[] = (json.data as DBBannerRow[]).map((b, idx) => ({
-            id: idx + 1,
-            title: b.title,
-            subtitle: b.subtitle || "Khám phá siêu phẩm công nghệ đỉnh cao tại MD Mobile Flagship Store",
-            image: b.image_url,
-            badge: "FLAGSHIP MỚI 2026",
-            ctaText: "Khám Phá Ngay",
-            link: b.link_url || "#featured-section",
-            accentColor: "from-brandSage/30 via-transparent to-brandClay/20",
-          }));
+          const mapped: HeroBannerItem[] = (json.data as DBBannerRow[]).map(
+            (b, idx) => ({
+              id: idx + 1,
+              title: b.title,
+              subtitle:
+                b.subtitle ||
+                "Khám phá siêu phẩm công nghệ đỉnh cao tại MD Mobile Flagship Store",
+              image: b.image_url,
+              badge: "FLAGSHIP MỚI 2026",
+              ctaText: "Khám Phá Ngay",
+              link: b.link_url || "#featured-section",
+              accentColor: "from-brandSage/30 via-transparent to-brandClay/20",
+            }),
+          );
           setBanners(mapped);
         }
       } catch (err) {
@@ -800,34 +635,25 @@ export default function HomePage() {
       {/* 1. Header cố định */}
       <Header />
 
-      {/* 3. Hero Slider Banner chính */}
+      {/* 2. Hero Slider Banner chính */}
       <HeroSlider banners={banners} />
 
-      {/* 4. Marquee thương hiệu ủy quyền */}
+      {/* 3. Marquee thương hiệu ủy quyền */}
       <BrandMarquee />
 
-      {/* 5. Bento Grid 6 ô đặc quyền thượng lưu */}
+      {/* 4. Bento Grid 6 ô đặc quyền thượng lưu */}
       <BentoSection />
 
-      {/* 6. Khung Flash Sale giờ vàng */}
-      <FlashSaleSection />
+      {/* 5. 4 Khung danh mục sản phẩm: iPhone, iPad, Laptop, Phụ kiện */}
+      <CategoryShowcaseSections />
 
-      {/* 7. Khung Siêu phẩm nổi bật */}
-      <FeaturedProductsSection />
-
-      {/* 8. Banner Thu cũ đổi mới & Trả góp 0% */}
-      <TradeInSection />
-
-      {/* 9. Chọn máy theo nhu cầu */}
-      <NeedAccordionSection />
-
-      {/* 10. Tạp chí công nghệ MD Journal */}
+      {/* 6. Tạp chí công nghệ MD Journal */}
       <ArticlesSection />
 
-      {/* 11. Dark Luxury Footer */}
+      {/* 7. Dark Luxury Footer */}
       <Footer />
 
-      {/* 12. Floating Action Icons (Messenger, Zalo, Map, Scroll To Top) */}
+      {/* 8. Floating Action Icons (Messenger, Zalo, Map, Scroll To Top) */}
       <FloatingActions />
     </main>
   );

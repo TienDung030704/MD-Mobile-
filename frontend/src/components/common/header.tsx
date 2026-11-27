@@ -31,12 +31,12 @@ interface HeaderProps {
 // Danh mục menu hàng 2 (Chuẩn theo bố cục và icon của MD Mobile)
 const NAV_CATEGORIES = [
   {
-    label: "iPhone đã qua sử dụng",
+    label: "Điện Thoại",
     href: "/products?type=used",
     icon: Smartphone,
   },
   {
-    label: "iPhone New",
+    label: "iPhone",
     href: "/products?type=new",
     icon: Smartphone,
   },
@@ -80,7 +80,8 @@ const NAV_CATEGORIES = [
 export function Header({ cartCount = 0, searchProducts = [] }: HeaderProps) {
   const [searchQuery, setSearchQuery] = useState("");
   const [isSearchOpen, setIsSearchOpen] = useState(false);
-  const { isLight: isLightMode, toggleTheme: handleToggleTheme } = useThemeToggle();
+  const { isLight: isLightMode, toggleTheme: handleToggleTheme } =
+    useThemeToggle();
 
   // Bật/tắt Dark Mode kèm Toast thông báo
   const toggleTheme = () => {
@@ -96,7 +97,7 @@ export function Header({ cartCount = 0, searchProducts = [] }: HeaderProps) {
   // Gợi ý tìm kiếm nhanh
   const filteredProducts = searchQuery.trim()
     ? searchProducts.filter((p) =>
-        p.name.toLowerCase().includes(searchQuery.toLowerCase())
+        p.name.toLowerCase().includes(searchQuery.toLowerCase()),
       )
     : searchProducts.slice(0, 4);
 
