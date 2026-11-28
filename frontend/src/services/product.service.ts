@@ -1,5 +1,5 @@
 import { createAsyncThunk } from "@reduxjs/toolkit";
-import http from "./http";
+import http from "../utils/http";
 import type { Product, ProductFilterParams, ApiResponse } from "@/types";
 
 // 1. Lấy tất cả sản phẩm

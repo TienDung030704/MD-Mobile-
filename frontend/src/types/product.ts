@@ -2,6 +2,11 @@
  * Product & Catalog Types
  */
 
+export interface ProductImage {
+  id?: string;
+  imageUrl: string;
+}
+
 export interface ProductVariant {
   id: string;
   name: string; // e.g. "Titan Tự Nhiên", "256GB"
@@ -60,7 +65,7 @@ export interface Product {
   discountPercentage?: number;
   discount_percentage?: number;
   thumbnail: string;
-  images?: string[];
+  images?: ProductImage[];
   description?: string;
   rating?: number | string;
   reviewCount?: number;

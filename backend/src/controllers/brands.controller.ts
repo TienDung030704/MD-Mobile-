@@ -1,5 +1,6 @@
 import { Request, Response } from "express";
 import * as brandService from "../services/brand.service.js";
+import { validateBrandSlug } from "../utils/brand.validate.js";
 
 /**
  * ========================================================================
@@ -35,13 +36,20 @@ export const getBrands = async (_req: Request, res: Response) => {
  */
 export const getBrandBySlug = async (req: Request, res: Response) => {
   try {
-    const { slug } = req.params;
-    const brand = await brandService.getBrandBySlug(String(slug));
+    const check = validateBrandSlug(req.params);
+    if (!check.success) {
+      return res.status(400).json({
+        success: false,
+        message: check.message,
+      });
+    }
+
+    const brand = await brandService.getBrandBySlug(check.data.slug);
 
     if (!brand) {
       return res.status(404).json({
         success: false,
-        message: `Không tìm thấy thương hiệu: ${slug}`,
+        message: `Không tìm thấy thương hiệu: ${check.data.slug}`,
       });
     }
 

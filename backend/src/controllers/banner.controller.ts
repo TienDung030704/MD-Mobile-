@@ -1,13 +1,25 @@
 import { Request, Response } from "express";
 import prisma from "../config/prisma.js";
+import { validateBannerQuery } from "../utils/banner.validate.js";
 
 /**
  * Route: GET /api/banners (Dùng Prisma ORM)
  */
-export const getBanners = async (_req: Request, res: Response) => {
+export const getBanners = async (req: Request, res: Response) => {
   try {
+    const check = validateBannerQuery(req.query);
+    if (!check.success) {
+      return res.status(400).json({
+        success: false,
+        message: check.message,
+      });
+    }
+
     const banners = await prisma.banner.findMany({
-      where: { isActive: true },
+      where: {
+        isActive: true,
+        ...(check.data.position ? { position: check.data.position } : {}),
+      },
       orderBy: { sortOrder: "asc" },
     });
 
