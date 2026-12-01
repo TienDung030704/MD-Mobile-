@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, use, useEffect } from "react";
+import React, { useState, useEffect } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { Star, Check, ShoppingBag, Gift, ShieldCheck } from "lucide-react";
@@ -10,34 +10,23 @@ import { AppDispatch, RootState } from "@/store/store";
 import { fetchProductById } from "@/services";
 import { formatCurrency } from "@/lib/utils";
 
-interface PageProps {
-  params: Promise<{ slug: string }>;
-}
-
-export default function ProductsPageID({ params }: PageProps) {
-  // 1. Lấy slug từ thanh URL (Next.js 16)
-  const { slug } = use(params);
-
-  // 2. Lấy dữ liệu từ Redux Store
+export function ProductDetail({ slug }: { slug: string }) {
   const dispatch = useDispatch<AppDispatch>();
   const product = useSelector(
     (state: RootState) => state.product.productDetail,
   );
   const loading = useSelector((state: RootState) => state.product.loading);
 
-  // 3. Tự động gọi API tải máy theo slug khi vào trang
   useEffect(() => {
     if (slug) {
       dispatch(fetchProductById(slug));
     }
   }, [dispatch, slug]);
 
-  // State người dùng bấm chọn màu, dung lượng & ảnh
   const [selectedColor, setSelectedColor] = useState<string | null>(null);
   const [selectedStorage, setSelectedStorage] = useState<string | null>(null);
   const [selectedImage, setSelectedImage] = useState<string | null>(null);
 
-  // Nếu đang tải hoặc chưa có sản phẩm trong Redux
   if (loading || !product) {
     return (
       <div className="min-h-screen bg-bgDark text-textPrimary flex flex-col justify-between">
@@ -89,18 +78,16 @@ export default function ProductsPageID({ params }: PageProps) {
 
   return (
     <div className="min-h-screen bg-bgDark text-textPrimary flex flex-col justify-between transition-colors duration-300">
-      {/* Header dùng chung */}
       <Header />
 
-      {/* Nội dung trang chi tiết */}
       <main className="w-full max-w-[1240px] mx-auto px-4 py-6 flex-1">
-        {/* Breadcrumb: Trang chủ / Điện thoại / Tên sản phẩm */}
+        {/* Breadcrumb */}
         <div className="flex items-center gap-2 text-xs text-textSecondary mb-6 overflow-x-auto whitespace-nowrap">
           <Link href="/" className="hover:text-brandSage">
             Trang chủ
           </Link>
           <span>/</span>
-          <Link href="/products" className="hover:text-brandSage">
+          <Link href="/products/dien-thoai" className="hover:text-brandSage">
             Điện thoại
           </Link>
           <span>/</span>
@@ -128,7 +115,6 @@ export default function ProductsPageID({ params }: PageProps) {
               />
             </div>
 
-            {/* Dãy ảnh chi tiết góc chụp */}
             {galleryImages.length > 1 && (
               <div className="flex items-center gap-2.5 overflow-x-auto pb-2 mb-4 scrollbar-thin">
                 {galleryImages.map((imgUrl, index) => {
@@ -158,7 +144,6 @@ export default function ProductsPageID({ params }: PageProps) {
               </div>
             )}
 
-            {/* Dòng cam kết bảo hành */}
             <div className="flex items-center justify-around text-xs text-textSecondary pt-2 border-t border-[var(--header-border)]">
               <span className="flex items-center gap-1.5">
                 <ShieldCheck className="w-4 h-4 text-brandSage" />
@@ -171,7 +156,6 @@ export default function ProductsPageID({ params }: PageProps) {
 
           {/* CỘT PHẢI (5/12): Đặt hàng & Tùy chọn trực tiếp từ API */}
           <div className="lg:col-span-5 bg-surfaceDark border border-[var(--header-border)] rounded-2xl p-6 space-y-5">
-            {/* Tên máy & Đánh giá sao */}
             <div>
               <div className="flex items-center gap-2 mb-1">
                 <span className="text-[10px] font-black uppercase tracking-wider px-2 py-0.5 rounded bg-brandClay/15 text-brandClay border border-brandClay/30">
@@ -190,7 +174,6 @@ export default function ProductsPageID({ params }: PageProps) {
               </h1>
             </div>
 
-            {/* Giá bán cập nhật theo phiên bản đang chọn */}
             <div className="p-3.5 rounded-xl bg-bgDark border border-[var(--header-border)] flex items-baseline gap-3">
               <span className="text-2xl sm:text-3xl font-black text-brandClay font-price">
                 {formatCurrency(Number(current?.price || product.price))}
@@ -209,7 +192,6 @@ export default function ProductsPageID({ params }: PageProps) {
               )}
             </div>
 
-            {/* 1. KHUNG CHỌN DUNG LƯỢNG (Ở TRÊN) */}
             {storages.length > 0 && (
               <div>
                 <div className="text-xs font-semibold text-textSecondary mb-2">
@@ -259,7 +241,6 @@ export default function ProductsPageID({ params }: PageProps) {
               </div>
             )}
 
-            {/* 2. KHUNG CHỌN MÀU SẮC (Ở DƯỚI — CHỈ HIỂN THỊ MÀU CỦA DUNG LƯỢNG ĐANG CHỌN) */}
             {colors.length > 0 && (
               <div>
                 <div className="text-xs font-semibold text-textSecondary mb-2">
@@ -322,7 +303,6 @@ export default function ProductsPageID({ params }: PageProps) {
               </div>
             )}
 
-            {/* 3. Khung ưu đãi ngắn gọn */}
             <div className="p-3.5 rounded-xl bg-bgDark border border-brandSage/30 space-y-1.5 text-xs text-textSecondary">
               <div className="font-bold text-brandClay flex items-center gap-1.5 uppercase text-[11px]">
                 <Gift className="w-3.5 h-3.5" />
@@ -337,7 +317,6 @@ export default function ProductsPageID({ params }: PageProps) {
               <p>• Miễn phí giao hàng hỏa tốc trong 2h</p>
             </div>
 
-            {/* 4. Cụm nút Mua ngay & Thêm giỏ hàng */}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
               <button
                 type="button"
@@ -356,7 +335,6 @@ export default function ProductsPageID({ params }: PageProps) {
           </div>
         </div>
 
-        {/* Thông số kỹ thuật từ database (nếu có) */}
         {product.specifications &&
           typeof product.specifications === "object" && (
             <div className="bg-surfaceDark border border-[var(--header-border)] rounded-2xl p-6">
@@ -384,7 +362,6 @@ export default function ProductsPageID({ params }: PageProps) {
           )}
       </main>
 
-      {/* Footer dùng chung */}
       <Footer />
     </div>
   );

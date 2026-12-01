@@ -20,6 +20,7 @@ import {
   Newspaper,
 } from "lucide-react";
 import { showToast } from "@/components/ui/toast-box";
+import { Dropdown, type DropdownItem } from "@/components/ui/dropdowns";
 import { useThemeToggle } from "@/utils/theme-toggle";
 import type { FeaturedProduct } from "@/types";
 
@@ -28,42 +29,91 @@ interface HeaderProps {
   searchProducts?: FeaturedProduct[];
 }
 
-// Danh mục menu hàng 2 (Chuẩn theo bố cục và icon của MD Mobile)
-const NAV_CATEGORIES = [
+interface NavCategoryItem {
+  label: string;
+  href: string;
+  icon: React.ComponentType<{ className?: string }>;
+  children?: DropdownItem[];
+}
+
+// Danh mục menu hàng 2 (Dropdown từ Điện Thoại đến Phụ kiện)
+const NAV_CATEGORIES: NavCategoryItem[] = [
   {
     label: "Điện Thoại",
-    href: "/products?type=used",
+    href: "/products/dien-thoai",
     icon: Smartphone,
+    children: [
+      { label: "Samsung Galaxy", href: "/products/samsung" },
+      { label: "OPPO", href: "/products/oppo" },
+      { label: "Honor", href: "/products/honor" },
+      { label: "Xiaomi", href: "/products/xiaomi" },
+    ],
   },
   {
     label: "iPhone",
-    href: "/products?type=new",
+    href: "/products/iphone",
     icon: Smartphone,
+    children: [
+      { label: "iPhone 18 Series", href: "/products/iphone-18" },
+      { label: "iPhone 17 Series", href: "/products/iphone-17" },
+      { label: "iPhone 16 Series", href: "/products/iphone-16" },
+      { label: "iPhone Đã Qua Sử Dụng", href: "/products/iphone-cu" },
+    ],
   },
   {
     label: "iPad",
-    href: "/products?category=ipad",
+    href: "/products/ipad",
     icon: Tablet,
+    children: [
+      { label: "iPad Pro", href: "/products/ipad-pro" },
+      { label: "iPad Air", href: "/products/ipad-air" },
+      { label: "iPad mini", href: "/products/ipad-mini" },
+      { label: "iPad (A16)", href: "/products/ipad-a16" },
+    ],
   },
   {
     label: "Watch",
-    href: "/products?category=watch",
+    href: "/products/watch",
     icon: Watch,
+    children: [
+      { label: "Apple Watch Ultra", href: "/products/apple-watch-ultra" },
+      { label: "Apple Watch Series 12", href: "/products/apple-watch-series-12" },
+      { label: "Apple Watch Series 11", href: "/products/apple-watch-series-11" },
+      { label: "Apple Watch SE 3", href: "/products/apple-watch-se-3" },
+    ],
   },
   {
     label: "Mac",
-    href: "/products?category=mac",
+    href: "/products/mac",
     icon: Laptop,
+    children: [
+      { label: "MacBook Pro", href: "/products/macbook-pro" },
+      { label: "MacBook Air", href: "/products/macbook-air" },
+      { label: "MacBook Neo", href: "/products/macbook-neo" },
+      { label: "Mac mini", href: "/products/mac-mini" },
+    ],
   },
   {
     label: "AirPods",
-    href: "/products?category=airpods",
+    href: "/products/airpods",
     icon: Headphones,
+    children: [
+      { label: "AirPods Pro", href: "/products/airpods-pro" },
+      { label: "AirPods 4", href: "/products/airpods-4" },
+      { label: "AirPods Max", href: "/products/airpods-max" },
+      { label: "Loa & Tai nghe", href: "/products/loa-tai-nghe" },
+    ],
   },
   {
     label: "Phụ kiện",
-    href: "/products?category=accessories",
+    href: "/products/phu-kien",
     icon: Cable,
+    children: [
+      { label: "Cốc & Cáp sạc", href: "/products/coc-cap-sac" },
+      { label: "Pin sạc dự phòng", href: "/products/pin-sac-du-phong" },
+      { label: "Ốp lưng & Bao da", href: "/products/op-lung-bao-da" },
+      { label: "Miếng dán màn hình", href: "/products/mieng-dan-man-hinh" },
+    ],
   },
   {
     label: "Trade-In",
@@ -316,20 +366,27 @@ export function Header({ cartCount = 0, searchProducts = [] }: HeaderProps) {
           ======================================================================= */}
       <nav
         aria-label="Danh mục sản phẩm"
-        className="w-full bg-gradient-to-r from-brandClay via-[#B8846E] to-brandSage text-white shadow-md overflow-x-auto scrollbar-none"
+        className="w-full bg-gradient-to-r from-brandClay via-[#B8846E] to-brandSage text-white shadow-md overflow-x-auto lg:overflow-visible scrollbar-none"
       >
-        <div className="w-full max-w-[1440px] mx-auto px-2 sm:px-6 lg:px-8 py-2.5 flex items-center justify-start lg:justify-between gap-1 sm:gap-2 whitespace-nowrap min-w-max lg:min-w-0">
+        <div className="w-full max-w-[1440px] mx-auto px-2 sm:px-6 lg:px-8 flex items-center justify-start lg:justify-between gap-1 sm:gap-2 whitespace-nowrap min-w-max lg:min-w-0">
           {NAV_CATEGORIES.map((item) => {
             const Icon = item.icon;
             return (
-              <Link
+              <Dropdown
                 key={item.label}
-                href={item.href}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold text-white/95 hover:text-white hover:bg-white/20 active:bg-white/25 transition-all cursor-pointer drop-shadow-xs"
-              >
-                <Icon className="w-3.5 h-3.5 shrink-0 opacity-90" />
-                <span>{item.label}</span>
-              </Link>
+                className="py-2"
+                menuClassName="hidden lg:block"
+                items={item.children}
+                trigger={
+                  <Link
+                    href={item.href}
+                    className="relative inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold text-white/95 hover:text-white hover:bg-white/20 active:bg-white/25 transition-all cursor-pointer drop-shadow-xs after:content-[''] after:absolute after:left-2 after:right-2 after:-bottom-0.5 after:h-[2px] after:bg-white after:scale-x-0 group-hover/dropdown:after:scale-x-100 after:transition-transform after:duration-200 after:origin-left"
+                  >
+                    <Icon className="w-3.5 h-3.5 shrink-0 opacity-90" />
+                    <span>{item.label}</span>
+                  </Link>
+                }
+              />
             );
           })}
         </div>

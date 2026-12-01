@@ -1,31 +1,26 @@
 "use client";
 
-import React, { useState, useEffect, useMemo } from "react";
+import React, { Suspense, useEffect, useMemo } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import {
-  Header,
-  Footer,
-  FloatingActions,
-  FilterSidebarProducts,
-} from "@/components/common";
-import {
-  Smartphone,
-  Star,
-  ChevronLeft,
-  ChevronRight,
-  Sparkles,
-} from "lucide-react";
+import { Smartphone, Star, ChevronLeft, ChevronRight, Sparkles } from "lucide-react";
 import { useDispatch, useSelector } from "react-redux";
 import type { RootState, AppDispatch } from "@/store/store";
 import { fetchProducts } from "@/services/product.service";
 import { formatPrice } from "@/utils/format-price";
 import usePagination from "@/hooks/usePagination";
+import { Header, Footer, FloatingActions, FilterSidebarProducts } from "@/components/common";
 
-export default function ProductsPage() {
+export interface ProductListProps {
+  category?: string;
+  brand?: string;
+  series?: string;
+  title?: string;
+}
+
+function ProductListContent({ category, brand, series, title }: ProductListProps) {
   const dispatch = useDispatch<AppDispatch>();
 
-  // 1. Lấy dữ liệu sản phẩm gốc từ Redux Store
   const products = useSelector((state: RootState) => state.product.products);
   const loading = useSelector((state: RootState) => state.product.loading);
 
@@ -33,50 +28,46 @@ export default function ProductsPage() {
     dispatch(fetchProducts());
   }, [dispatch]);
 
-  // 2. State lưu danh sách các Hãng được chọn (chọn nhiều hãng cùng lúc)
-  const [selectedBrands, setSelectedBrands] = useState<string[]>([]);
-
-  // Bấm chọn hoặc bỏ chọn một Hãng
-  const handleToggleBrand = (brandName: string) => {
-    setSelectedBrands(
-      (prev) =>
-        prev.includes(brandName)
-          ? prev.filter((item) => item !== brandName) // Đã có thì bỏ ra
-          : [...prev, brandName], // Chưa có thì thêm vào
-    );
-  };
-
-  // =========================================================================
-  // 3. LOGIC LỌC TỰ ĐỘNG THEO HÃNG BẰNG useMemo (CỰC KỲ ĐƠN GIẢN)
-  // =========================================================================
+  // Lọc sản phẩm lần lượt từng bước (nếu có điều kiện nào thì lọc thêm bước đó)
   const filteredProducts = useMemo(() => {
-    // Nếu chưa chọn hãng nào (mảng rỗng) -> Lấy tất cả sản phẩm
-    if (selectedBrands.length === 0) {
-      return products;
+    let result = products;
+
+    // 1. Lọc theo danh mục (VD: smartphones, tablets...)
+    if (category) {
+      result = result.filter(
+        (p) => typeof p.category === "object" && p.category?.slug === category,
+      );
     }
 
-    // Nếu có chọn -> Chỉ lấy các sản phẩm thuộc hãng nằm trong selectedBrands
-    return products.filter((product) =>
-      selectedBrands.includes(product.brand_name || ""),
-    );
-  }, [products, selectedBrands]);
+    // 2. Lọc theo hãng (VD: apple, samsung, xiaomi...)
+    if (brand) {
+      result = result.filter(
+        (p) => typeof p.brand === "object" && p.brand?.slug === brand,
+      );
+    }
 
-  // 4. Phân trang 40 sản phẩm mỗi trang (5 cột x 8 hàng = 40 sản phẩm)
+    // 3. Lọc theo dòng máy (VD: "iphone-17" -> tìm tên có "iphone 17")
+    if (series) {
+      const keyword = series.replaceAll("-", " ");
+      result = result.filter((p) => p.name.toLowerCase().includes(keyword));
+    }
+
+    return result;
+  }, [products, category, brand, series]);
+
   const { page, totalPages, currentItems, handlePageChange } = usePagination(
     filteredProducts,
     40,
   );
 
+  const displayTitle = title || "Điện Thoại Flagship Series";
+
   return (
     <div className="min-h-screen bg-bgDark text-textPrimary flex flex-col justify-between selection:bg-brandSage selection:text-white transition-colors duration-300">
-      {/* Header dùng chung */}
       <Header />
 
-      {/* Nội dung chính */}
       <main className="w-full max-w-[1440px] mx-auto pt-6 pb-16 px-3 sm:px-6 lg:px-8">
-        {/* =========================================================
-            1. BREADCRUMB
-            ========================================================= */}
+        {/* Breadcrumb */}
         <nav
           aria-label="Breadcrumb"
           className="flex items-center gap-2 text-xs text-textSecondary mb-4"
@@ -85,42 +76,24 @@ export default function ProductsPage() {
             Trang chủ
           </Link>
           <span>/</span>
-          <span className="text-textSecondary">Điện thoại</span>
-          <span>/</span>
-          <span className="font-semibold text-textPrimary">
-            Tất cả sản phẩm
-          </span>
+          <span className="font-semibold text-textPrimary">{displayTitle}</span>
         </nav>
 
-        {/* =========================================================
-            2. KHUNG BỘ LỌC NGANG (LỌC THEO NHIỀU HÃNG)
-            ========================================================= */}
-        <FilterSidebarProducts
-          selectedBrands={selectedBrands}
-          onToggleBrand={handleToggleBrand}
-          onClearBrands={() => setSelectedBrands([])}
-        />
+        {/* Bộ lọc ngang */}
+        <FilterSidebarProducts />
 
-        {/* =========================================================
-            3. KHUNG SẢN PHẨM (LƯỚI 5 CỘT CÓ HEADER GRADIENT)
-            ========================================================= */}
+        {/* Khung danh sách sản phẩm */}
         <section className="rounded-2xl border border-[var(--header-border)] overflow-hidden bg-surfaceDark shadow-sm mb-8 transition-colors duration-300">
-          {/* Thanh tiêu đề tông màu chuẩn Nordic Sage & Clay của website */}
           <div className="w-full px-5 py-3.5 sm:py-4 bg-gradient-to-r from-brandClay via-[#B8846E] to-brandSage flex items-center justify-between shadow-inner">
             <h2 className="text-base sm:text-xl font-black text-white tracking-wide uppercase drop-shadow-sm flex items-center gap-2">
               <Sparkles className="w-5 h-5 text-yellow-200 animate-pulse" />
-              <span>
-                {selectedBrands.length > 0
-                  ? `${selectedBrands.join(" & ")} Series`
-                  : "Điện Thoại Flagship Series"}
-              </span>
+              <span>{displayTitle}</span>
             </h2>
             <span className="text-xs font-bold text-white/90 bg-black/20 px-3 py-1 rounded-full backdrop-blur-sm">
               {filteredProducts.length} sản phẩm
             </span>
           </div>
 
-          {/* Trạng thái đang tải dữ liệu (Skeleton) */}
           {loading && products.length === 0 ? (
             <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 divide-x divide-y divide-[var(--header-border)]">
               {Array.from({ length: 40 }).map((_, i) => (
@@ -135,18 +108,16 @@ export default function ProductsPage() {
               ))}
             </div>
           ) : currentItems.length === 0 ? (
-            /* Trạng thái chưa có sản phẩm khớp hãng chọn */
             <div className="py-20 text-center">
               <Smartphone className="w-12 h-12 text-textSecondary/40 mx-auto mb-3" />
               <p className="text-base font-bold text-textPrimary">
-                Chưa có sản phẩm thuộc hãng này
+                Chưa có sản phẩm phù hợp
               </p>
               <p className="text-xs text-textSecondary mt-1">
-                Hãy thử bấm chọn các hãng khác hoặc chọn &quot;Tất cả&quot;.
+                Hãy thử chọn danh mục khác trên thanh menu.
               </p>
             </div>
           ) : (
-            /* Lưới danh sách sản phẩm: 5 cột chia ô bằng border */
             <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 divide-x divide-y divide-[var(--header-border)] border-b border-[var(--header-border)]">
               {currentItems.map((product) => (
                 <Link
@@ -154,7 +125,6 @@ export default function ProductsPage() {
                   href={`/products/${product.slug}`}
                   className="group relative p-3 sm:p-4 lg:p-5 flex flex-col justify-between bg-surfaceDark hover:bg-black/[0.02] dark:hover:bg-white/[0.04] transition-colors"
                 >
-                  {/* Ảnh sản phẩm ở giữa */}
                   <div className="relative w-full h-40 sm:h-48 flex items-center justify-center overflow-hidden mb-3">
                     {product.thumbnail ? (
                       <Image
@@ -170,7 +140,6 @@ export default function ProductsPage() {
                     )}
                   </div>
 
-                  {/* Thông tin tên và giá bán */}
                   <div className="w-full text-center sm:text-left mt-1">
                     <h3 className="font-bold text-xs sm:text-sm text-textPrimary group-hover:text-brandClay transition-colors line-clamp-2 leading-snug min-h-[2.5rem]">
                       {product.name}
@@ -192,12 +161,9 @@ export default function ProductsPage() {
           )}
         </section>
 
-        {/* =========================================================
-            4. ĐIỀU HƯỚNG PHÂN TRANG (PAGINATION)
-            ========================================================= */}
+        {/* Phân trang */}
         {totalPages > 1 && (
           <div className="flex items-center justify-center gap-2 mt-6 flex-wrap">
-            {/* Nút Trang trước */}
             <button
               type="button"
               onClick={() => handlePageChange(page - 1)}
@@ -208,7 +174,6 @@ export default function ProductsPage() {
               <ChevronLeft className="w-4 h-4" />
             </button>
 
-            {/* Các nút số trang */}
             {Array.from({ length: totalPages }, (_, i) => i + 1).map((p) => (
               <button
                 key={p}
@@ -224,7 +189,6 @@ export default function ProductsPage() {
               </button>
             ))}
 
-            {/* Nút Trang sau */}
             <button
               type="button"
               onClick={() => handlePageChange(page + 1)}
@@ -238,11 +202,16 @@ export default function ProductsPage() {
         )}
       </main>
 
-      {/* Footer dùng chung */}
       <Footer />
-
-      {/* Các nút hành động nổi */}
       <FloatingActions />
     </div>
+  );
+}
+
+export function ProductList(props: ProductListProps) {
+  return (
+    <Suspense fallback={<div className="min-h-screen bg-bgDark" />}>
+      <ProductListContent {...props} />
+    </Suspense>
   );
 }

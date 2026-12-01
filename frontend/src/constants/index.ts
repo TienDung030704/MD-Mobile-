@@ -31,10 +31,10 @@ export interface NavItem {
 
 export const NAV_ITEMS: readonly NavItem[] = [
   { label: "Trang chủ", href: "/" },
-  { label: "Điện thoại", href: "/products?category=smartphones" },
-  { label: "Apple (iPhone)", href: "/products?brand=apple" },
-  { label: "Samsung", href: "/products?brand=samsung" },
-  { label: "Phụ kiện", href: "/products?category=accessories" },
+  { label: "Điện thoại", href: "/products/dien-thoai" },
+  { label: "Apple (iPhone)", href: "/products/iphone" },
+  { label: "Samsung", href: "/products/samsung" },
+  { label: "Phụ kiện", href: "/products/phu-kien" },
   { label: "Khuyến mãi", href: "/promotions", badge: "Hot" },
 ] as const;
 

@@ -1,4 +1,7 @@
+"use client";
+
 import * as React from "react";
+import { Button as HeadlessButton } from "@headlessui/react";
 import { cn } from "@/lib/utils";
 
 export interface ButtonProps
@@ -41,13 +44,13 @@ export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
     ref
   ) => {
     return (
-      <button
+      <HeadlessButton
         ref={ref}
         disabled={disabled || isLoading}
         className={cn(
           "inline-flex items-center justify-center font-medium transition-colors cursor-pointer",
           "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2",
-          "disabled:opacity-50 disabled:pointer-events-none disabled:cursor-not-allowed",
+          "data-[disabled]:opacity-50 data-[disabled]:pointer-events-none data-[disabled]:cursor-not-allowed",
           variantStyles[variant],
           sizeStyles[size],
           className
@@ -76,7 +79,7 @@ export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
           </svg>
         )}
         {children}
-      </button>
+      </HeadlessButton>
     );
   }
 );

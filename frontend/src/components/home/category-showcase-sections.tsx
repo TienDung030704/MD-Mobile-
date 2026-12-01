@@ -11,25 +11,25 @@ const HOME_SHOWCASE_CATEGORIES = [
   {
     id: "iphone",
     title: "iPhone",
-    href: "/products?category=iphone",
+    href: "/products/iphone",
     icon: Smartphone,
   },
   {
     id: "ipad",
     title: "iPad",
-    href: "/products?category=ipad",
+    href: "/products/ipad",
     icon: Tablet,
   },
   {
     id: "laptop",
     title: "Laptop",
-    href: "/products?category=laptop",
+    href: "/products/mac",
     icon: Laptop,
   },
   {
     id: "accessories",
     title: "Phụ kiện",
-    href: "/products?category=accessories",
+    href: "/products/phu-kien",
     icon: Headphones,
   },
 ];
