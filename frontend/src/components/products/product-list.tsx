@@ -1,12 +1,12 @@
 "use client";
 
-import React, { Suspense, useEffect, useMemo } from "react";
+import React, { Suspense, useEffect } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { Smartphone, Star, ChevronLeft, ChevronRight, Sparkles } from "lucide-react";
 import { useDispatch, useSelector } from "react-redux";
 import type { RootState, AppDispatch } from "@/store/store";
-import { fetchProducts } from "@/services/product.service";
+import { fetchFilterProduct } from "@/services/product.service";
 import { formatPrice } from "@/utils/format-price";
 import usePagination from "@/hooks/usePagination";
 import { Header, Footer, FloatingActions, FilterSidebarProducts } from "@/components/common";
@@ -21,42 +21,15 @@ export interface ProductListProps {
 function ProductListContent({ category, brand, series, title }: ProductListProps) {
   const dispatch = useDispatch<AppDispatch>();
 
-  const products = useSelector((state: RootState) => state.product.products);
+  const products = useSelector((state: RootState) => state.product.filterProduct);
   const loading = useSelector((state: RootState) => state.product.loading);
 
   useEffect(() => {
-    dispatch(fetchProducts());
-  }, [dispatch]);
-
-  // Lọc sản phẩm lần lượt từng bước (nếu có điều kiện nào thì lọc thêm bước đó)
-  const filteredProducts = useMemo(() => {
-    let result = products;
-
-    // 1. Lọc theo danh mục (VD: smartphones, tablets...)
-    if (category) {
-      result = result.filter(
-        (p) => typeof p.category === "object" && p.category?.slug === category,
-      );
-    }
-
-    // 2. Lọc theo hãng (VD: apple, samsung, xiaomi...)
-    if (brand) {
-      result = result.filter(
-        (p) => typeof p.brand === "object" && p.brand?.slug === brand,
-      );
-    }
-
-    // 3. Lọc theo dòng máy (VD: "iphone-17" -> tìm tên có "iphone 17")
-    if (series) {
-      const keyword = series.replaceAll("-", " ");
-      result = result.filter((p) => p.name.toLowerCase().includes(keyword));
-    }
-
-    return result;
-  }, [products, category, brand, series]);
+    dispatch(fetchFilterProduct({ category, brand, series }));
+  }, [dispatch, category, brand, series]);
 
   const { page, totalPages, currentItems, handlePageChange } = usePagination(
-    filteredProducts,
+    products,
     40,
   );
 
@@ -90,11 +63,11 @@ function ProductListContent({ category, brand, series, title }: ProductListProps
               <span>{displayTitle}</span>
             </h2>
             <span className="text-xs font-bold text-white/90 bg-black/20 px-3 py-1 rounded-full backdrop-blur-sm">
-              {filteredProducts.length} sản phẩm
+              {products.length} sản phẩm
             </span>
           </div>
 
-          {loading && products.length === 0 ? (
+          {loading ? (
             <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 divide-x divide-y divide-[var(--header-border)]">
               {Array.from({ length: 40 }).map((_, i) => (
                 <div

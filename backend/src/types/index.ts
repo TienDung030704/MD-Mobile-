@@ -260,3 +260,11 @@ export interface SearchHistory {
   searchDate?: Date | string;
   search_date?: Date | string;
 }
+
+// 13. Tham số lọc danh sách sản phẩm (ProductFilterQuery)
+export interface ProductFilterQuery {
+  category?: string;
+  brand?: string;
+  series?: string;
+  search?: string;
+}

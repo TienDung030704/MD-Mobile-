@@ -16,6 +16,7 @@ export const productSlugParamsSchema = createSlugParamsSchema("sản phẩm", 25
 export const productListQuerySchema = z.object({
   category: z.string().trim().max(120, "Danh mục tối đa 120 ký tự").optional(),
   brand: z.string().trim().max(120, "Thương hiệu tối đa 120 ký tự").optional(),
+  series: z.string().trim().max(120, "Dòng máy tối đa 120 ký tự").optional(),
   search: z.string().trim().max(200, "Từ khóa tìm kiếm tối đa 200 ký tự").optional(),
   page: createOptionalPositiveIntSchema("Số trang"),
   limit: createOptionalPositiveIntSchema("Giới hạn sản phẩm", 100),

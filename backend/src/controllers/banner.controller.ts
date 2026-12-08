@@ -23,11 +23,21 @@ export const getBanners = async (req: Request, res: Response) => {
       orderBy: { sortOrder: "asc" },
     });
 
-    return res.status(200).json({
-      success: true,
-      total: banners.length,
-      data: banners,
-    });
+    if (banners && banners.length > 0) {
+      return res.status(200).json({
+        success: true,
+        message: "Lấy danh sách banner thành công",
+        total: banners.length,
+        data: banners,
+      });
+    } else {
+      return res.status(200).json({
+        success: true,
+        message: "Không có banner nào",
+        total: 0,
+        data: [],
+      });
+    }
   } catch (error) {
     console.error("Lỗi getBanners:", error);
     return res.status(500).json({

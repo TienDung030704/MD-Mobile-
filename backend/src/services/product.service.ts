@@ -1,4 +1,5 @@
 import prisma from "../config/prisma.js";
+import type { ProductFilterQuery } from "../types/index.js";
 
 /**
  * ========================================================================
@@ -8,11 +9,30 @@ import prisma from "../config/prisma.js";
  */
 
 /**
- * 1. Lấy tất cả sản phẩm đang mở bán (PUBLISHED)
+ * 1. Lấy danh sách sản phẩm đang mở bán (hỗ trợ lọc theo danh mục, hãng, dòng máy)
  */
-export async function getAllProducts() {
+export async function getAllProducts(filters: ProductFilterQuery = {}) {
+  const where: {
+    status: "PUBLISHED";
+    category?: { slug: string };
+    brand?: { slug: string };
+    name?: { contains: string };
+  } = { status: "PUBLISHED" };
+
+  if (filters.category) {
+    where.category = { slug: filters.category };
+  }
+  if (filters.brand) {
+    where.brand = { slug: filters.brand };
+  }
+  if (filters.series) {
+    where.name = { contains: filters.series.replaceAll("-", " ") };
+  } else if (filters.search) {
+    where.name = { contains: filters.search };
+  }
+
   const products = await prisma.product.findMany({
-    where: { status: "PUBLISHED" },
+    where,
     include: {
       brand: {
         select: { id: true, name: true, slug: true, logoUrl: true },
@@ -26,11 +46,15 @@ export async function getAllProducts() {
   });
 
   // Gắn thêm brand_name và category_name để tương thích với Frontend
-  return products.map((p) => ({
-    ...p,
-    brand_name: p.brand?.name,
-    category_name: p.category?.name,
-  }));
+  if (products && products.length > 0) {
+    return products.map((p) => ({
+      ...p,
+      brand_name: p.brand?.name,
+      category_name: p.category?.name,
+    }));
+  } else {
+    return [];
+  }
 }
 
 /**
@@ -53,43 +77,19 @@ export async function getFeaturedProducts() {
     orderBy: [{ rating: "desc" }, { createdAt: "desc" }],
   });
 
-  return products.map((p) => ({
-    ...p,
-    brand_name: p.brand?.name,
-    category_name: p.category?.name,
-  }));
+  if (products && products.length > 0) {
+    return products.map((p) => ({
+      ...p,
+      brand_name: p.brand?.name,
+      category_name: p.category?.name,
+    }));
+  } else {
+    return [];
+  }
 }
 
 /**
- * 3. Lấy sản phẩm Flash Sale (có giảm giá discountPercentage > 0)
- */
-export async function getFlashSaleProducts() {
-  const products = await prisma.product.findMany({
-    where: {
-      status: "PUBLISHED",
-      discountPercentage: { gt: 0 },
-    },
-    include: {
-      brand: {
-        select: { id: true, name: true, slug: true },
-      },
-      category: {
-        select: { id: true, name: true, slug: true },
-      },
-    },
-    orderBy: { discountPercentage: "desc" },
-    take: 8,
-  });
-
-  return products.map((p) => ({
-    ...p,
-    brand_name: p.brand?.name,
-    category_name: p.category?.name,
-  }));
-}
-
-/**
- * 4. Lấy chi tiết 1 sản phẩm theo slug
+ * 3. Lấy chi tiết 1 sản phẩm theo slug
  */
 export async function getProductBySlug(slug: string) {
   const product = await prisma.product.findFirst({
@@ -105,13 +105,13 @@ export async function getProductBySlug(slug: string) {
     },
   });
 
-  if (!product) {
+  if (product) {
+    return {
+      ...product,
+      brand_name: product.brand?.name,
+      category_name: product.category?.name,
+    };
+  } else {
     return null;
   }
-
-  return {
-    ...product,
-    brand_name: product.brand?.name,
-    category_name: product.category?.name,
-  };
 }

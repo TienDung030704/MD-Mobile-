@@ -92,6 +92,7 @@ export interface Product {
 export interface ProductFilterParams {
   category?: string;
   brand?: string;
+  series?: string;
   minPrice?: number;
   maxPrice?: number;
   sortBy?: "price-asc" | "price-desc" | "newest" | "rating" | "popular";

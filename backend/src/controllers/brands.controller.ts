@@ -16,11 +16,21 @@ export const getBrands = async (_req: Request, res: Response) => {
   try {
     const brands = await brandService.getAllBrands();
 
-    return res.status(200).json({
-      success: true,
-      total: brands.length,
-      data: brands,
-    });
+    if (brands && brands.length > 0) {
+      return res.status(200).json({
+        success: true,
+        message: "Lấy danh sách thương hiệu thành công",
+        total: brands.length,
+        data: brands,
+      });
+    } else {
+      return res.status(200).json({
+        success: true,
+        message: "Không có thương hiệu nào",
+        total: 0,
+        data: [],
+      });
+    }
   } catch (error) {
     console.error("Lỗi getBrands:", error);
     return res.status(500).json({
@@ -46,17 +56,18 @@ export const getBrandBySlug = async (req: Request, res: Response) => {
 
     const brand = await brandService.getBrandBySlug(check.data.slug);
 
-    if (!brand) {
+    if (brand) {
+      return res.status(200).json({
+        success: true,
+        message: "Lấy thông tin thương hiệu thành công",
+        data: brand,
+      });
+    } else {
       return res.status(404).json({
         success: false,
         message: `Không tìm thấy thương hiệu: ${check.data.slug}`,
       });
     }
-
-    return res.status(200).json({
-      success: true,
-      data: brand,
-    });
   } catch (error) {
     console.error("Lỗi getBrandBySlug:", error);
     return res.status(500).json({
