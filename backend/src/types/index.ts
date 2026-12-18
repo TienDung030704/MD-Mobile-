@@ -268,3 +268,10 @@ export interface ProductFilterQuery {
   series?: string;
   search?: string;
 }
+
+// 14. Dữ liệu mã hóa bên trong JWT (TokenPayload)
+export interface TokenPayload {
+  id: string;
+  email: string;
+  role: string;
+}

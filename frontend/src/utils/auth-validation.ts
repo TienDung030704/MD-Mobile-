@@ -45,6 +45,32 @@ export const forgotPasswordFormSchema = z.object({
 export type ForgotPasswordFormData = z.infer<typeof forgotPasswordFormSchema>;
 
 /**
+ * Schema form đăng ký tài khoản thành viên MD-MEMBER
+ */
+export const registerSchema = z
+  .object({
+    fullName: z
+      .string()
+      .trim()
+      .min(1, "Vui lòng nhập họ và tên.")
+      .min(2, "Họ và tên cần tối thiểu 2 ký tự."),
+    phone: phoneSchema,
+    email: z
+      .string()
+      .trim()
+      .min(1, "Vui lòng nhập email.")
+      .email("Email không hợp lệ."),
+    password: passwordSchema,
+    confirmPassword: z.string().min(1, "Vui lòng nhập lại mật khẩu."),
+  })
+  .refine((data) => data.password === data.confirmPassword, {
+    message: "Mật khẩu xác nhận không khớp.",
+    path: ["confirmPassword"],
+  });
+
+export type RegisterFormData = z.infer<typeof registerSchema>;
+
+/**
  * Kiểm tra nhanh số điện thoại hợp lệ (để hiển thị dấu check xanh Mint)
  */
 export function isPhoneValid(value: string): boolean {

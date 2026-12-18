@@ -2,6 +2,7 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
+import { useDispatch, useSelector } from "react-redux";
 import {
   Search,
   Phone,
@@ -22,6 +23,9 @@ import {
 import { showToast } from "@/components/ui/toast-box";
 import { Dropdown, type DropdownItem } from "@/components/ui/dropdowns";
 import { useThemeToggle } from "@/utils/theme-toggle";
+import { logoutAction } from "@/actions/auth.action";
+import { clearUser } from "@/store/slices/authSlice";
+import type { AppDispatch, RootState } from "@/store/store";
 import type { FeaturedProduct } from "@/types";
 
 interface HeaderProps {
@@ -128,10 +132,19 @@ const NAV_CATEGORIES: NavCategoryItem[] = [
 ];
 
 export function Header({ cartCount = 0, searchProducts = [] }: HeaderProps) {
+  const dispatch = useDispatch<AppDispatch>();
+  const user = useSelector((state: RootState) => state.auth.user);
   const [searchQuery, setSearchQuery] = useState("");
   const [isSearchOpen, setIsSearchOpen] = useState(false);
   const { isLight: isLightMode, toggleTheme: handleToggleTheme } =
     useThemeToggle();
+
+  // Đăng xuất tài khoản và xóa HttpOnly Cookie
+  const handleLogout = async () => {
+    await logoutAction();
+    dispatch(clearUser());
+    showToast("Đã đăng xuất", "Hẹn gặp lại bạn tại MD Mobile!");
+  };
 
   // Bật/tắt Dark Mode kèm Toast thông báo
   const toggleTheme = () => {
@@ -350,13 +363,42 @@ export function Header({ cartCount = 0, searchProducts = [] }: HeaderProps) {
             </button>
 
             {/* Nút Đăng nhập / Tài khoản */}
-            <Link
-              href="/login"
-              title="Tài khoản cá nhân"
-              className="w-9 h-9 rounded-xl border border-[var(--header-border)] bg-bgDark flex items-center justify-center hover:border-brandSage/50 transition-all text-textSecondary hover:text-brandSage"
-            >
-              <User className="w-4 h-4" />
-            </Link>
+            {user ? (
+              <Dropdown
+                mode="click"
+                align="right"
+                items={[
+                  { label: "Đơn hàng của tôi", href: "/orders" },
+                  { label: "Đăng xuất", onClick: handleLogout },
+                ]}
+                trigger={
+                  <div
+                    title={user.name}
+                    className="flex items-center gap-2.5 p-1 sm:px-2 sm:py-1 rounded-xl hover:bg-black/5 dark:hover:bg-white/5 transition-colors group"
+                  >
+                    <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-gradient-to-br from-brandSage/25 to-brandClay/15 border border-brandSage/40 flex items-center justify-center text-brandSage group-hover:scale-105 transition-transform shrink-0 shadow-xs">
+                      <User className="w-4 h-4 sm:w-5 sm:h-5" />
+                    </div>
+                    <div className="hidden md:flex flex-col text-left">
+                      <span className="text-[10px] font-black uppercase text-brandSage tracking-wider leading-none mb-1">
+                        XIN CHÀO,
+                      </span>
+                      <span className="text-xs sm:text-sm font-bold text-textPrimary tracking-tight leading-none max-w-[120px] truncate">
+                        {user.name}
+                      </span>
+                    </div>
+                  </div>
+                }
+              />
+            ) : (
+              <Link
+                href="/login"
+                title="Đăng nhập / Tài khoản cá nhân"
+                className="w-9 h-9 rounded-xl border border-[var(--header-border)] bg-bgDark flex items-center justify-center hover:border-brandSage/50 transition-all text-textSecondary hover:text-brandSage"
+              >
+                <User className="w-4 h-4" />
+              </Link>
+            )}
           </div>
         </div>
       </div>

@@ -2,6 +2,7 @@ import { Router } from "express";
 import productRoutes from "./product.routes.js";
 import bannerRoutes from "./banner.routes.js";
 import brandRoutes from "./brand.routes.js";
+import authRoutes from "./auth.routes.js";
 
 const router = Router();
 
@@ -18,5 +19,6 @@ router.get("/health", (_req, res) => {
 router.use("/products", productRoutes);
 router.use("/banners", bannerRoutes);
 router.use("/brands", brandRoutes);
+router.use("/auth", authRoutes);
 
 export default router;
