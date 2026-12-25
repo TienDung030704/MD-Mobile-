@@ -39,3 +39,30 @@ export type RegisterBody = z.infer<typeof registerBodySchema>;
 export function validateRegisterBody(body: unknown) {
   return validateSchema(registerBodySchema, body);
 }
+
+/**
+ * Schema kiểm tra dữ liệu đăng nhập (POST /api/auth/login)
+ */
+export const loginBodySchema = z.object({
+  phoneNumber: z
+    .string({ required_error: "Vui lòng nhập số điện thoại" })
+    .trim()
+    .transform((val) => val.replace(/\s+/g, ""))
+    .refine(
+      (val) => vnPhoneRegex.test(val),
+      "Số điện thoại không hợp lệ (cần 10 chữ số)",
+    ),
+  password: z
+    .string({ required_error: "Vui lòng nhập mật khẩu" })
+    .min(6, "Mật khẩu cần tối thiểu 6 ký tự")
+    .max(100, "Mật khẩu tối đa 100 ký tự"),
+});
+
+export type LoginBody = z.infer<typeof loginBodySchema>;
+
+/**
+ * Validate body của API đăng nhập
+ */
+export function validateLoginBody(body: unknown) {
+  return validateSchema(loginBodySchema, body);
+}

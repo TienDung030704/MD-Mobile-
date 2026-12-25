@@ -73,7 +73,7 @@ export default function RegisterPage() {
       console.log(res);
     } else {
       setServerError(res.message);
-      showToast("Đăng ký thất bại", res.message);
+      showToast("Đăng ký thất bại", res.message, "error");
     }
   };
 

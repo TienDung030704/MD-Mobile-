@@ -1,5 +1,5 @@
 import { Router } from "express";
-import { register, getMe } from "../controllers/auth.controller.js";
+import { register, getMe, login } from "../controllers/auth.controller.js";
 import { authMiddleware } from "../middlewares/auth.middleware.js";
 
 const router = Router();
@@ -13,4 +13,6 @@ router.post("/register", register);
 // 2. Lấy thông tin người dùng hiện tại: GET /api/auth/me (cần đăng nhập)
 router.get("/me", authMiddleware, getMe);
 
+// 3. Đăng nhập tài khoản: POST /api/auth/login
+router.post("/login", login);
 export default router;

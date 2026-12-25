@@ -2,7 +2,7 @@ import bcrypt from "bcryptjs";
 import jwt from "jsonwebtoken";
 import prisma from "../config/prisma.js";
 import jwtConfig from "../config/jwt.js";
-import type { RegisterBody } from "../utils/auth.validate.js";
+import type { LoginBody, RegisterBody } from "../utils/auth.validate.js";
 import type { TokenPayload } from "../types/index.js";
 
 class AuthService {
@@ -87,6 +87,70 @@ class AuthService {
         message: "Không thể tạo tài khoản, vui lòng thử lại",
       };
     }
+  }
+
+  // Đăng nhập bằng số điện thoại và mật khẩu
+  async login(data: LoginBody) {
+    // Bước 1: Bóc tách dữ liệu
+    const { phoneNumber, password } = data;
+
+    // Bước 2: Tìm người dùng theo số điện thoại
+    const user = await prisma.user.findFirst({
+      where: { phoneNumber },
+    });
+
+    if (!user) {
+      return {
+        success: false,
+        message: "Số điện thoại hoặc mật khẩu không chính xác",
+      };
+    }
+
+    // Bước 3: Kiểm tra mật khẩu
+    const isPasswordMatch = await bcrypt.compare(password, user.password);
+    if (!isPasswordMatch) {
+      return {
+        success: false,
+        message: "Số điện thoại hoặc mật khẩu không chính xác",
+      };
+    }
+
+    // Bước 4: Kiểm tra trạng thái tài khoản
+    if (user.status !== "ACTIVE") {
+      return {
+        success: false,
+        message: "Tài khoản của bạn đã bị khóa hoặc chưa kích hoạt",
+      };
+    }
+
+    // Bước 5: Tạo accessToken & refreshToken và trả về (không kèm password)
+    const payload = {
+      id: user.id,
+      email: user.email,
+      role: user.role,
+    };
+
+    const accessToken = this.createAccessToken(payload);
+    const refreshToken = this.createRefreshToken(payload);
+
+    return {
+      success: true,
+      message: "Đăng nhập thành công!",
+      data: {
+        user: {
+          id: user.id,
+          name: user.name,
+          email: user.email,
+          phoneNumber: user.phoneNumber,
+          avatarUrl: user.avatarUrl,
+          role: user.role,
+          status: user.status,
+          createdAt: user.createdAt,
+        },
+        accessToken,
+        refreshToken,
+      },
+    };
   }
 
   // Lấy thông tin người dùng hiện tại theo userId từ token đã giải mã
