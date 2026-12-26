@@ -29,21 +29,6 @@ export function FloatingActions() {
     window.scrollTo({ top: 0, behavior: "smooth" });
   };
 
-  const handleOpenMap = () => {
-    const footer = document.querySelector("footer");
-    if (footer) {
-      footer.scrollIntoView({ behavior: "smooth" });
-    }
-    showToast(
-      "Hệ thống Showroom Flagship",
-      "TP.HCM: 88 Nguyễn Huệ • Hà Nội: 45 Tràng Tiền • Hotline: 1800 8888 99"
-    );
-  };
-
-  const handleOpenMessenger = () => {
-    showToast("Messenger Chăm sóc Khách hàng", "Đang kết nối chuyên viên tư vấn qua Facebook Messenger...");
-  };
-
   const handleOpenZalo = () => {
     showToast("Zalo Official Account", "Đang kết nối chuyên viên tư vấn qua Zalo OA...");
   };
@@ -58,8 +43,10 @@ export function FloatingActions() {
       }`}
     >
       {/* 1. Messenger Button */}
-      <button
-        onClick={handleOpenMessenger}
+      <a
+        href="https://www.facebook.com/nguyen.tien.dung.764260/"
+        target="_blank"
+        rel="noopener noreferrer"
         title="Chat qua Facebook Messenger"
         aria-label="Chat qua Facebook Messenger"
         className={`w-12 h-12 rounded-full overflow-hidden flex items-center justify-center shadow-lg shadow-purple-500/25 hover:shadow-purple-500/40 hover:scale-110 active:scale-95 transition-all duration-700 delay-[50ms] ${
@@ -75,7 +62,7 @@ export function FloatingActions() {
           priority
           unoptimized
         />
-      </button>
+      </a>
 
       {/* 2. Zalo Button */}
       <button
@@ -98,8 +85,10 @@ export function FloatingActions() {
       </button>
 
       {/* 3. Showroom Map Button */}
-      <button
-        onClick={handleOpenMap}
+      <a
+        href="https://www.google.com/maps/place/Th%E1%BA%BF+Gi%E1%BB%9Bi+Di+%C4%90%E1%BB%99ng/@10.8506576,106.7581551,17z/data=!3m1!4b1!4m6!3m5!1s0x317527a2bd576c51:0x53b5194b7979d83!8m2!3d10.8506576!4d106.76073!16s%2Fg%2F1tf7d4t4?entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D"
+        target="_blank"
+        rel="noopener noreferrer"
         title="Hệ thống Showroom Flagship"
         aria-label="Hệ thống Showroom Flagship"
         className={`w-12 h-12 rounded-full overflow-hidden flex items-center justify-center shadow-lg shadow-black/40 hover:scale-110 active:scale-95 transition-all duration-700 delay-[150ms] ${
@@ -115,7 +104,7 @@ export function FloatingActions() {
           priority
           unoptimized
         />
-      </button>
+      </a>
 
       {/* 4. Scroll To Top Button */}
       <button

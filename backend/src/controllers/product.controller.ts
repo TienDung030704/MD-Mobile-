@@ -1,5 +1,5 @@
 import { Request, Response, NextFunction } from "express";
-import * as productService from "../services/product.service.js";
+import productService from "../services/product.service.js";
 import {
   validateProductQuery,
   validateProductSlug,

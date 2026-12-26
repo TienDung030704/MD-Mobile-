@@ -25,7 +25,7 @@ export function showToast(
 export function ToastBox() {
   return (
     <Toaster
-      position="bottom-right"
+      position="top-right"
       toastOptions={{
         success: {
           style: {

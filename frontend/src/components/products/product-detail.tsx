@@ -9,13 +9,23 @@ import { useDispatch, useSelector } from "react-redux";
 import { AppDispatch, RootState } from "@/store/store";
 import { fetchProductById } from "@/services";
 import { formatCurrency } from "@/lib/utils";
+import {
+  addToCartAction,
+  getCartAction,
+  removeFromCartAction,
+} from "@/actions/cart.action";
+import { setCart } from "@/store/slices/cartSlice";
+import { showToast } from "../ui/toast-box";
 
 export function ProductDetail({ slug }: { slug: string }) {
   const dispatch = useDispatch<AppDispatch>();
   const product = useSelector(
     (state: RootState) => state.product.productDetail,
   );
+  const cartUser = useSelector((state: RootState) => state.cart.cart);
+  const user = useSelector((state: RootState) => state.auth.user);
   const loading = useSelector((state: RootState) => state.product.loading);
+  console.log("cartUser", cartUser);
 
   useEffect(() => {
     if (slug) {
@@ -75,6 +85,48 @@ export function ProductDetail({ slug }: { slug: string }) {
 
   // 5. Ảnh hiển thị chính
   const activeMainImage = selectedImage || current?.image || galleryImages[0];
+
+  //6 Hàm thêm sản phẩm vào giỏ hàng
+  const addCartUser = async () => {
+    if (!user) {
+      showToast("Vui lòng đăng nhập", undefined, "error");
+      return;
+    }
+    try {
+      const result = await addToCartAction({
+        productId: product.id,
+        variantId: current?.id,
+        quantity: 1,
+      });
+      if (result.success) {
+        const cart = await getCartAction();
+        dispatch(setCart(cart));
+        showToast("Thêm vào giỏ hàng thành công");
+      } else {
+        showToast("Thêm vào giỏ hàng thất bại", result.message, "error");
+      }
+    } catch (error) {
+      console.error(error);
+      showToast("Có lỗi xảy ra, vui lòng thử lại", undefined, "error");
+    }
+  };
+
+  //7 Hàm xoá sản phẩm khỏi giỏ hàng
+  const removeCartUser = async (itemId: string) => {
+    try {
+      const result = await removeFromCartAction(itemId);
+      if (result.success) {
+        const cart = await getCartAction();
+        dispatch(setCart(cart));
+        showToast("Xóa khỏi giỏ hàng thành công", "success");
+      } else {
+        showToast("Xóa khỏi giỏ hàng thất bại", "error");
+      }
+    } catch (error) {
+      console.error(error);
+      showToast("Có lỗi xảy ra, vui lòng thử lại", "error");
+    }
+  };
 
   return (
     <div className="min-h-screen bg-bgDark text-textPrimary flex flex-col justify-between transition-colors duration-300">
@@ -326,6 +378,7 @@ export function ProductDetail({ slug }: { slug: string }) {
               </button>
               <button
                 type="button"
+                onClick={addCartUser}
                 className="py-3 px-4 rounded-xl font-bold text-xs border border-[var(--header-border)] bg-bgDark hover:border-brandSage/60 text-textPrimary hover:text-brandSage transition-colors cursor-pointer flex items-center justify-center gap-1.5"
               >
                 <ShoppingBag className="w-3.5 h-3.5 text-brandClay" />
