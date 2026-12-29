@@ -28,6 +28,9 @@ const spaceGrotesk = Space_Grotesk({
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_CONFIG.url),
+  icons: {
+    icon: "/logo-web.png",
+  },
   title: {
     default: `${SITE_CONFIG.name} — Định Chuẩn Công Nghệ Tương Lai | Flagship Store Chính Hãng`,
     template: `%s | ${SITE_CONFIG.name}`,

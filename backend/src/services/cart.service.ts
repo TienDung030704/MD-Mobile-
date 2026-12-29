@@ -44,24 +44,28 @@ class CartService {
       return { success: false, message: "Không tìm thấy sản phẩm" };
     }
 
-    const cart =
-      (await prisma.cart.findFirst({ where: { userId } })) ??
-      (await prisma.cart.create({ data: { userId } }));
+    // Tìm giỏ hàng của user; chưa có thì tạo mới
+    let cart = await prisma.cart.findFirst({ where: { userId } });
+    if (!cart) {
+      cart = await prisma.cart.create({ data: { userId } });
+    }
 
     const existed = await prisma.cartItem.findFirst({
       where: { cartId: cart.id, productId, variantId: variantId ?? null },
     });
 
-    const item = existed
-      ? await prisma.cartItem.update({
-          where: { id: existed.id },
-          data: { quantity: existed.quantity + quantity },
-        })
-      : await prisma.cartItem.create({
-          data: { cartId: cart.id, productId, variantId: variantId ?? null, quantity },
-        });
-
-    return { success: true, message: "Đã thêm sản phẩm vào giỏ hàng", data: item };
+    if (existed) {
+      const updatedItem = await prisma.cartItem.update({
+        where: { id: existed.id },
+        data: { quantity: existed.quantity + quantity },
+      });
+      return { success: true, message: "Đã cập nhật số lượng trong giỏ hàng", data: updatedItem };
+    } else {
+      const newItem = await prisma.cartItem.create({
+        data: { cartId: cart.id, productId, variantId: variantId ?? null, quantity },
+      });
+      return { success: true, message: "Đã thêm sản phẩm vào giỏ hàng", data: newItem };
+    }
   }
 
   // 3. Xóa sản phẩm khỏi giỏ
@@ -75,6 +79,28 @@ class CartService {
 
     await prisma.cartItem.delete({ where: { id: itemId } });
     return { success: true, message: "Đã xóa sản phẩm khỏi giỏ hàng" };
+  }
+
+  // 4. Cập nhật số lượng sản phẩm trong giỏ
+  async updateCart(userId: string, itemId: string, quantity: number) {
+    const existingItem = await prisma.cartItem.findFirst({
+      where: { id: itemId, cart: { userId } },
+    });
+
+    if (!existingItem) {
+      return { success: false, message: "Không tìm thấy sản phẩm trong giỏ hàng" };
+    }
+
+    const updatedItem = await prisma.cartItem.update({
+      where: { id: itemId },
+      data: { quantity },
+    });
+
+    return {
+      success: true,
+      message: "Đã cập nhật số lượng sản phẩm",
+      data: updatedItem,
+    };
   }
 }
 

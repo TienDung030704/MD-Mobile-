@@ -2,6 +2,7 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { useDispatch, useSelector } from "react-redux";
 import {
   Search,
@@ -81,8 +82,14 @@ const NAV_CATEGORIES: NavCategoryItem[] = [
     icon: Watch,
     children: [
       { label: "Apple Watch Ultra", href: "/products/apple-watch-ultra" },
-      { label: "Apple Watch Series 12", href: "/products/apple-watch-series-12" },
-      { label: "Apple Watch Series 11", href: "/products/apple-watch-series-11" },
+      {
+        label: "Apple Watch Series 12",
+        href: "/products/apple-watch-series-12",
+      },
+      {
+        label: "Apple Watch Series 11",
+        href: "/products/apple-watch-series-11",
+      },
       { label: "Apple Watch SE 3", href: "/products/apple-watch-se-3" },
     ],
   },
@@ -179,31 +186,15 @@ export function Header({ cartCount = 0, searchProducts = [] }: HeaderProps) {
             href="/"
             className="flex items-center gap-2.5 shrink-0 group focus:outline-none"
           >
-            <div className="w-10 h-10 rounded-full bg-aurora p-[1.5px] transition-transform duration-300 group-hover:scale-105">
-              <div className="w-full h-full bg-[var(--bg-primary)] rounded-full flex items-center justify-center">
-                <svg className="w-5 h-5" viewBox="0 0 40 40" fill="none">
-                  <path
-                    d="M20 5L34 31H27L20 18L13 31H6L20 5Z"
-                    fill="url(#headerLogoGrad)"
-                  />
-                  <circle cx="20" cy="27" r="3" fill="#D87D56" />
-                  <defs>
-                    <linearGradient
-                      id="headerLogoGrad"
-                      x1="6"
-                      y1="5"
-                      x2="34"
-                      y2="31"
-                      gradientUnits="userSpaceOnUse"
-                    >
-                      <stop stopColor="#7F9C8B" />
-                      <stop offset="0.6" stopColor="#688574" />
-                      <stop offset="1" stopColor="#D87D56" />
-                    </linearGradient>
-                  </defs>
-                </svg>
-              </div>
-            </div>
+            <Image
+              src="/logo-web.png"
+              alt="MD Mobile Logo"
+              width={56}
+              height={56}
+              className="w-14 h-14 object-contain transition-transform duration-300 group-hover:scale-105 shrink-0"
+              priority
+              unoptimized
+            />
             <div className="flex flex-col">
               <span className="font-display font-black text-lg sm:text-xl tracking-wider text-textPrimary uppercase">
                 MD <span className="text-brandClay">Mobile</span>
@@ -297,7 +288,7 @@ export function Header({ cartCount = 0, searchProducts = [] }: HeaderProps) {
                   HOTLINE
                 </span>
                 <span className="text-xs sm:text-sm font-black text-brandClay tracking-tight leading-none group-hover:underline">
-                  0903 23 23 23
+                  0869 271 243
                 </span>
               </div>
             </a>

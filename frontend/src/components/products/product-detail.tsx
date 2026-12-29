@@ -111,23 +111,6 @@ export function ProductDetail({ slug }: { slug: string }) {
     }
   };
 
-  //7 Hàm xoá sản phẩm khỏi giỏ hàng
-  const removeCartUser = async (itemId: string) => {
-    try {
-      const result = await removeFromCartAction(itemId);
-      if (result.success) {
-        const cart = await getCartAction();
-        dispatch(setCart(cart));
-        showToast("Xóa khỏi giỏ hàng thành công", "success");
-      } else {
-        showToast("Xóa khỏi giỏ hàng thất bại", "error");
-      }
-    } catch (error) {
-      console.error(error);
-      showToast("Có lỗi xảy ra, vui lòng thử lại", "error");
-    }
-  };
-
   return (
     <div className="min-h-screen bg-bgDark text-textPrimary flex flex-col justify-between transition-colors duration-300">
       <Header />

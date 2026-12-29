@@ -3,6 +3,7 @@ import cartService from "../services/cart.service.js";
 import {
   validateAddToCartBody,
   validateCartItemId,
+  validateUpdateCartBody,
 } from "../utils/cart.validate.js";
 import type { AuthRequest } from "../middlewares/auth.middleware.js";
 
@@ -67,6 +68,43 @@ export const removeFromCart = async (req: AuthRequest, res: Response) => {
     }
 
     const result = await cartService.removeCart(req.user.id, check.data.itemId);
+    if (result.success) {
+      return res.status(200).json(result);
+    } else {
+      return res.status(404).json(result);
+    }
+  } catch (error) {
+    console.error("BACKEND ERROR:", error);
+    return res.status(500).json({
+      success: false,
+      message: (error as Error).message || "Lỗi máy chủ",
+    });
+  }
+};
+
+// 4. Cập nhật số lượng sản phẩm trong giỏ: PATCH /api/cart/:itemId
+export const updateCartItem = async (req: AuthRequest, res: Response) => {
+  try {
+    if (!req.user?.id) {
+      return res.status(401).json({ success: false, message: "Bạn chưa đăng nhập" });
+    }
+
+    const checkParams = validateCartItemId(req.params);
+    if (!checkParams.success) {
+      return res.status(400).json({ success: false, message: checkParams.message });
+    }
+
+    const checkBody = validateUpdateCartBody(req.body);
+    if (!checkBody.success) {
+      return res.status(400).json({ success: false, message: checkBody.message });
+    }
+
+    const result = await cartService.updateCart(
+      req.user.id,
+      checkParams.data.itemId,
+      checkBody.data.quantity,
+    );
+
     if (result.success) {
       return res.status(200).json(result);
     } else {

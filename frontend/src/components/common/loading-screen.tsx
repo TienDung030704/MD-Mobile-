@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState, useEffect } from "react";
+import Image from "next/image";
 
 export function LoadingScreen() {
   const [loading, setLoading] = useState(true);
@@ -24,28 +25,16 @@ export function LoadingScreen() {
     >
       <div className="relative flex items-center justify-center mb-6">
         <div className="w-24 h-24 rounded-full bg-aurora opacity-30 blur-2xl animate-pulse absolute" />
-        <div className="w-20 h-20 rounded-3xl glass-card flex items-center justify-center border border-white/20 shadow-2xl relative overflow-hidden">
-          <svg className="w-11 h-11 text-white" viewBox="0 0 40 40" fill="none">
-            <path
-              d="M20 4L35 32H27.5L20 17.5L12.5 32H5L20 4Z"
-              fill="url(#loaderGrad)"
-            />
-            <circle cx="20" cy="27" r="3.5" fill="#D87D56" />
-            <defs>
-              <linearGradient
-                id="loaderGrad"
-                x1="5"
-                y1="4"
-                x2="35"
-                y2="32"
-                gradientUnits="userSpaceOnUse"
-              >
-                <stop stopColor="#7F9C8B" />
-                <stop offset="0.6" stopColor="#688574" />
-                <stop offset="1" stopColor="#D87D56" />
-              </linearGradient>
-            </defs>
-          </svg>
+        <div className="w-20 h-20 rounded-3xl bg-white flex items-center justify-center border border-white/20 shadow-2xl relative overflow-hidden p-1.5">
+          <Image
+            src="/logo-web.png"
+            alt="MD Mobile Logo"
+            width={72}
+            height={72}
+            className="w-full h-full object-contain"
+            priority
+            unoptimized
+          />
         </div>
       </div>
       <div className="font-display font-extrabold text-2xl tracking-[0.28em] text-white mb-3">

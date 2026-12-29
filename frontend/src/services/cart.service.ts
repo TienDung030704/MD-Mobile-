@@ -64,3 +64,27 @@ export async function removeFromCartApi(accessToken: string, itemId: string) {
     };
   }
 }
+
+/** Gọi API cập nhật số lượng sản phẩm trong giỏ hàng kèm accessToken */
+export async function updateCartApi(
+  accessToken: string,
+  itemId: string,
+  quantity: number,
+) {
+  try {
+    const response = await http.patch<unknown, ApiResponse<unknown>>(
+      `/api/cart/${itemId}`,
+      { quantity },
+      {
+        headers: { Authorization: `Bearer ${accessToken}` },
+      },
+    );
+    return response;
+  } catch (error) {
+    return {
+      success: false,
+      message: (error as Error).message || "Lỗi cập nhật số lượng sản phẩm",
+      data: undefined,
+    };
+  }
+}

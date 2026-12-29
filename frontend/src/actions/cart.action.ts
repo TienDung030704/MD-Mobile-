@@ -5,6 +5,7 @@ import {
   getCartApi,
   addToCartApi,
   removeFromCartApi,
+  updateCartApi,
   type AddToCartPayload,
 } from "@/services/cart.service";
 import type { Cart } from "@/types";
@@ -36,7 +37,10 @@ export const addToCartAction = async (payload: AddToCartPayload) => {
     const cookieStore = await cookies();
     const accessToken = cookieStore.get("accessToken")?.value;
     if (!accessToken) {
-      return { success: false, message: "Vui lòng đăng nhập để thêm vào giỏ hàng." };
+      return {
+        success: false,
+        message: "Vui lòng đăng nhập để thêm vào giỏ hàng.",
+      };
     }
 
     const res = await addToCartApi(accessToken, payload);
@@ -81,6 +85,32 @@ export const removeFromCartAction = async (itemId: string) => {
     }
   } catch (error) {
     console.error("Lỗi removeFromCartAction:", error);
+    return { success: false, message: "Không thể kết nối máy chủ." };
+  }
+};
+
+export const updateCartAction = async (itemId: string, quantity: number) => {
+  try {
+    const cookieStore = await cookies();
+    const accessToken = cookieStore.get("accessToken")?.value;
+    if (!accessToken) {
+      return { success: false, message: "Vui lòng đăng nhập." };
+    }
+    const res = await updateCartApi(accessToken, itemId, quantity);
+
+    if (res.success) {
+      return {
+        success: true,
+        message: res.message || "Đã cập nhật số lượng sản phẩm!",
+      };
+    } else {
+      return {
+        success: false,
+        message: res.message || "Không thể cập nhật số lượng sản phẩm.",
+      };
+    }
+  } catch (error) {
+    console.error("Lỗi updateCartAction:", error);
     return { success: false, message: "Không thể kết nối máy chủ." };
   }
 };
