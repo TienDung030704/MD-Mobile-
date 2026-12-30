@@ -40,18 +40,40 @@ export interface ShippingAddress {
   notes?: string;
 }
 
+export interface OrderItem {
+  id: string;
+  orderId: string;
+  productId: string;
+  variantId?: string | null;
+  productName: string;
+  variantName?: string | null;
+  sku?: string | null;
+  thumbnail?: string | null;
+  price: number | string;
+  quantity: number;
+  totalPrice: number | string;
+  createdAt?: string;
+}
+
 export interface Order {
   id: string;
   orderNumber: string;
-  userId?: string;
-  items: CartItem[];
-  shippingAddress: ShippingAddress;
+  userId?: string | null;
+  recipientName: string;
+  recipientPhone: string;
+  shippingProvince: string;
+  shippingDistrict: string;
+  shippingWard: string;
+  shippingAddress: string;
   paymentMethod: PaymentMethod;
-  isPaid: boolean;
+  paymentStatus: "UNPAID" | "PAID" | "REFUNDED";
   status: OrderStatus;
-  subtotal: number;
-  shippingFee: number;
-  total: number;
+  subtotal: number | string;
+  shippingFee: number | string;
+  discountAmount: number | string;
+  total: number | string;
+  notes?: string | null;
+  items: OrderItem[];
   createdAt: string;
   updatedAt: string;
 }

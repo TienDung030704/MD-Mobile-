@@ -3,6 +3,7 @@ import productReducer from "./slices/productSlice";
 import bannerReducer from "./slices/bannerSlice";
 import authReducer from "./slices/authSlice";
 import cartReducer from "./slices/cartSlice";
+import orderReducer from "./slices/orderSlice";
 
 export const store = configureStore({
   reducer: {
@@ -10,6 +11,7 @@ export const store = configureStore({
     banner: bannerReducer,
     auth: authReducer,
     cart: cartReducer,
+    order: orderReducer,
   },
 });
 

@@ -370,13 +370,13 @@ export default function CartPage() {
                 </span>
               </div>
 
-              <button
-                type="button"
+              <Link
+                href="/checkout"
                 className="w-full h-12 rounded-xl bg-gradient-to-r from-brandClay to-brandSage text-white text-xs sm:text-sm font-black uppercase tracking-wider flex items-center justify-center gap-2 hover:opacity-90 transition-opacity cursor-pointer shadow-sm"
               >
                 <span>Tiến hành thanh toán</span>
                 <ArrowRight className="w-4 h-4" />
-              </button>
+              </Link>
 
               {/* Cam kết dịch vụ */}
               <div className="border-t border-[var(--header-border)] pt-4 space-y-2 text-[11px] text-textSecondary">
