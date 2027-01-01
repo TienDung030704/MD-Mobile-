@@ -129,23 +129,17 @@ export interface Product {
   updatedAt?: Date | string;
 }
 
-// 7. Banner quảng cáo
+// 7. Banner quảng cáo (Chuẩn Prisma ORM camelCase)
 export interface Banner {
   id: string;
   title: string;
   subtitle?: string | null;
-  image_url: string;
-  imageUrl?: string;
-  link_url?: string | null;
+  imageUrl: string;
   linkUrl?: string | null;
   position: string;
-  sort_order?: number;
-  sortOrder?: number;
-  is_active?: number | boolean;
-  isActive?: boolean;
-  created_at?: Date | string;
+  sortOrder: number;
+  isActive: boolean;
   createdAt?: Date | string;
-  updated_at?: Date | string;
   updatedAt?: Date | string;
 }
 

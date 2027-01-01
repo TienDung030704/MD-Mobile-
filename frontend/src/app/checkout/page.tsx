@@ -107,7 +107,7 @@ export default function CheckoutPage() {
         showToast("Đặt hàng thành công!", `Mã đơn hàng: ${res.data.orderNumber}`);
         reset();
         setTimeout(() => {
-          router.push("/");
+          router.push("/orders");
         }, 2000);
       } else {
         showToast("Đặt hàng thất bại", res.message, "error");

@@ -47,3 +47,22 @@ export async function getMyOrdersApi(accessToken: string) {
     };
   }
 }
+
+/** Gọi API lấy chi tiết 1 đơn hàng theo id */
+export async function getOrderByIdApi(accessToken: string, orderId: string) {
+  try {
+    const response = await http.get<unknown, ApiResponse<Order>>(
+      `/api/orders/${orderId}`,
+      {
+        headers: { Authorization: `Bearer ${accessToken}` },
+      },
+    );
+    return response;
+  } catch (error) {
+    return {
+      success: false,
+      message: (error as Error).message || "Lỗi tải chi tiết đơn hàng",
+      data: undefined,
+    };
+  }
+}

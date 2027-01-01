@@ -50,11 +50,5 @@ export const DEFAULT_PAGINATION = {
   LIMIT: 12,
 } as const;
 
-export const ORDER_STATUS_MAP: Record<string, { label: string; color: string }> = {
-  PENDING: { label: "Chờ xác nhận", color: "bg-yellow-100 text-yellow-800" },
-  CONFIRMED: { label: "Đã xác nhận", color: "bg-blue-100 text-blue-800" },
-  PROCESSING: { label: "Đang xử lý", color: "bg-purple-100 text-purple-800" },
-  SHIPPED: { label: "Đang giao hàng", color: "bg-indigo-100 text-indigo-800" },
-  DELIVERED: { label: "Giao thành công", color: "bg-green-100 text-green-800" },
-  CANCELLED: { label: "Đã hủy", color: "bg-red-100 text-red-800" },
-};
+export * from "./order";
+export * from "./header";

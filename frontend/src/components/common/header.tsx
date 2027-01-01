@@ -1,6 +1,9 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
+import { useDebounce } from "@/hooks/use-debounce";
+import http from "@/utils/http";
+import { formatCurrency } from "@/lib/utils";
 import Link from "next/link";
 import Image from "next/image";
 import { useDispatch, useSelector } from "react-redux";
@@ -12,136 +15,26 @@ import {
   User,
   Sun,
   Moon,
-  Smartphone,
-  Tablet,
-  Watch,
-  Laptop,
-  Headphones,
-  Cable,
-  ArrowLeftRight,
-  Newspaper,
 } from "lucide-react";
 import { showToast } from "@/components/ui/toast-box";
-import { Dropdown, type DropdownItem } from "@/components/ui/dropdowns";
+import { Dropdown } from "@/components/ui/dropdowns";
+import { NAV_CATEGORIES } from "@/constants/header";
 import { useThemeToggle } from "@/utils/theme-toggle";
 import { logoutAction } from "@/actions/auth.action";
 import { clearUser } from "@/store/slices/authSlice";
 import type { AppDispatch, RootState } from "@/store/store";
-import type { FeaturedProduct } from "@/types";
+import type { ApiResponse, FeaturedProduct, Product } from "@/types";
 
 interface HeaderProps {
   cartCount?: number;
   searchProducts?: FeaturedProduct[];
 }
 
-interface NavCategoryItem {
-  label: string;
-  href: string;
-  icon: React.ComponentType<{ className?: string }>;
-  children?: DropdownItem[];
-}
-
-// Danh mục menu hàng 2 (Dropdown từ Điện Thoại đến Phụ kiện)
-const NAV_CATEGORIES: NavCategoryItem[] = [
-  {
-    label: "Điện Thoại",
-    href: "/products/dien-thoai",
-    icon: Smartphone,
-    children: [
-      { label: "Samsung Galaxy", href: "/products/samsung" },
-      { label: "OPPO", href: "/products/oppo" },
-      { label: "Honor", href: "/products/honor" },
-      { label: "Xiaomi", href: "/products/xiaomi" },
-    ],
-  },
-  {
-    label: "iPhone",
-    href: "/products/iphone",
-    icon: Smartphone,
-    children: [
-      { label: "iPhone 18 Series", href: "/products/iphone-18" },
-      { label: "iPhone 17 Series", href: "/products/iphone-17" },
-      { label: "iPhone 16 Series", href: "/products/iphone-16" },
-      { label: "iPhone Đã Qua Sử Dụng", href: "/products/iphone-cu" },
-    ],
-  },
-  {
-    label: "iPad",
-    href: "/products/ipad",
-    icon: Tablet,
-    children: [
-      { label: "iPad Pro", href: "/products/ipad-pro" },
-      { label: "iPad Air", href: "/products/ipad-air" },
-      { label: "iPad mini", href: "/products/ipad-mini" },
-      { label: "iPad (A16)", href: "/products/ipad-a16" },
-    ],
-  },
-  {
-    label: "Watch",
-    href: "/products/watch",
-    icon: Watch,
-    children: [
-      { label: "Apple Watch Ultra", href: "/products/apple-watch-ultra" },
-      {
-        label: "Apple Watch Series 12",
-        href: "/products/apple-watch-series-12",
-      },
-      {
-        label: "Apple Watch Series 11",
-        href: "/products/apple-watch-series-11",
-      },
-      { label: "Apple Watch SE 3", href: "/products/apple-watch-se-3" },
-    ],
-  },
-  {
-    label: "Mac",
-    href: "/products/mac",
-    icon: Laptop,
-    children: [
-      { label: "MacBook Pro", href: "/products/macbook-pro" },
-      { label: "MacBook Air", href: "/products/macbook-air" },
-      { label: "MacBook Neo", href: "/products/macbook-neo" },
-      { label: "Mac mini", href: "/products/mac-mini" },
-    ],
-  },
-  {
-    label: "AirPods",
-    href: "/products/airpods",
-    icon: Headphones,
-    children: [
-      { label: "AirPods Pro", href: "/products/airpods-pro" },
-      { label: "AirPods 4", href: "/products/airpods-4" },
-      { label: "AirPods Max", href: "/products/airpods-max" },
-      { label: "Loa & Tai nghe", href: "/products/loa-tai-nghe" },
-    ],
-  },
-  {
-    label: "Phụ kiện",
-    href: "/products/phu-kien",
-    icon: Cable,
-    children: [
-      { label: "Cốc & Cáp sạc", href: "/products/coc-cap-sac" },
-      { label: "Pin sạc dự phòng", href: "/products/pin-sac-du-phong" },
-      { label: "Ốp lưng & Bao da", href: "/products/op-lung-bao-da" },
-      { label: "Miếng dán màn hình", href: "/products/mieng-dan-man-hinh" },
-    ],
-  },
-  {
-    label: "Trade-In",
-    href: "/#trade-in-section",
-    icon: ArrowLeftRight,
-  },
-  {
-    label: "Tin Tức",
-    href: "/news",
-    icon: Newspaper,
-  },
-];
-
-export function Header({ cartCount = 0, searchProducts = [] }: HeaderProps) {
+export function Header({ cartCount = 0 }: HeaderProps) {
   const dispatch = useDispatch<AppDispatch>();
   const user = useSelector((state: RootState) => state.auth.user);
   const [searchQuery, setSearchQuery] = useState("");
+  const [searchResults, setsearchResults] = useState<Product[]>([]);
   const [isSearchOpen, setIsSearchOpen] = useState(false);
   const { isLight: isLightMode, toggleTheme: handleToggleTheme } =
     useThemeToggle();
@@ -164,12 +57,29 @@ export function Header({ cartCount = 0, searchProducts = [] }: HeaderProps) {
     });
   };
 
-  // Gợi ý tìm kiếm nhanh
-  const filteredProducts = searchQuery.trim()
-    ? searchProducts.filter((p) =>
-        p.name.toLowerCase().includes(searchQuery.toLowerCase()),
-      )
-    : searchProducts.slice(0, 4);
+  const debouncedQuery = useDebounce(searchQuery.trim(), 400);
+
+  useEffect(() => {
+    const searchProduct = async () => {
+      if (!debouncedQuery) {
+        setsearchResults([]);
+        return;
+      }
+      try {
+        const result = await http.get<unknown, ApiResponse<Product[]>>(
+          "/api/products",
+          { params: { search: debouncedQuery } },
+        );
+        if (result.success) {
+          setsearchResults(result.data);
+        }
+      } catch (error) {
+        setsearchResults([]);
+        console.error(error);
+      }
+    };
+    searchProduct();
+  }, [debouncedQuery]);
 
   return (
     <header
@@ -226,47 +136,69 @@ export function Header({ cartCount = 0, searchProducts = [] }: HeaderProps) {
             </div>
 
             {/* Menu gợi ý sản phẩm khi tìm kiếm */}
-            {isSearchOpen && (
+            {isSearchOpen && searchQuery.trim() && (
               <div
                 id="search-dropdown"
-                className="absolute left-0 right-0 top-full mt-2 w-full glass-card rounded-2xl p-3 shadow-2xl z-50 border border-[var(--header-border)] bg-[var(--bg-surface)] backdrop-blur-2xl animate-in fade-in slide-in-from-top-2 duration-200"
+                className="absolute left-0 right-0 top-full mt-2 w-full rounded-2xl p-3 shadow-2xl z-50 border border-[var(--header-border)] bg-surfaceDark animate-in fade-in slide-in-from-top-2 duration-200"
               >
                 <div className="flex items-center justify-between px-2 pb-2 mb-2 border-b border-[var(--header-border)]">
                   <span className="text-[11px] font-mono uppercase tracking-wider text-textSecondary">
                     Gợi ý sản phẩm
                   </span>
                   <span className="text-[11px] text-brandSage font-mono">
-                    Fast Search
+                    {searchResults.length} kết quả
                   </span>
                 </div>
-                <div className="space-y-1.5 max-h-[280px] overflow-y-auto">
-                  {filteredProducts.map((p) => (
-                    <Link
-                      key={p.id}
-                      href="/products"
-                      className="flex items-center justify-between p-2 rounded-xl hover:bg-black/5 dark:hover:bg-white/5 transition-colors group"
-                    >
-                      <div className="flex items-center gap-2.5">
-                        <div
-                          className="w-7 h-7 rounded-lg flex items-center justify-center text-xs font-bold text-white shrink-0"
-                          style={{ backgroundColor: p.blob }}
+                <div className="space-y-1.5 max-h-[320px] overflow-y-auto">
+                  {searchResults.length === 0 ? (
+                    <div className="py-6 text-center text-xs text-textSecondary">
+                      Không tìm thấy sản phẩm phù hợp
+                    </div>
+                  ) : (
+                    searchResults.map((p) => {
+                      const price = Number(p.price);
+                      const originalPrice = p.originalPrice
+                        ? Number(p.originalPrice)
+                        : null;
+                      return (
+                        <Link
+                          key={p.id}
+                          href={`/products/${p.slug}`}
+                          onClick={() => {
+                            setIsSearchOpen(false);
+                            setSearchQuery("");
+                          }}
+                          className="flex items-center gap-3 p-2 rounded-xl hover:bg-black/5 dark:hover:bg-white/5 transition-colors group"
                         >
-                          MD
-                        </div>
-                        <div>
-                          <div className="text-xs font-semibold text-textPrimary group-hover:text-brandSage transition-colors">
-                            {p.name}
+                          <div className="w-12 h-12 rounded-lg bg-bgDark border border-[var(--header-border)] flex items-center justify-center overflow-hidden shrink-0">
+                            <Image
+                              src={p.thumbnail}
+                              alt={p.name}
+                              width={44}
+                              height={44}
+                              className="object-contain w-full h-full p-1"
+                              unoptimized
+                            />
                           </div>
-                          <div className="text-[10px] text-textSecondary">
-                            {p.specs.join(" • ")}
+                          <div className="flex-1 min-w-0">
+                            <div className="text-xs sm:text-sm font-semibold text-textPrimary group-hover:text-brandSage transition-colors truncate">
+                              {p.name}
+                            </div>
+                            <div className="flex items-baseline gap-2 mt-0.5">
+                              <span className="font-price font-black text-xs sm:text-sm text-brandClay">
+                                {formatCurrency(price)}
+                              </span>
+                              {originalPrice && originalPrice > price && (
+                                <span className="font-price text-[11px] text-textSecondary line-through">
+                                  {formatCurrency(originalPrice)}
+                                </span>
+                              )}
+                            </div>
                           </div>
-                        </div>
-                      </div>
-                      <div className="font-price font-bold text-xs text-brandClay">
-                        {p.price}
-                      </div>
-                    </Link>
-                  ))}
+                        </Link>
+                      );
+                    })
+                  )}
                 </div>
               </div>
             )}

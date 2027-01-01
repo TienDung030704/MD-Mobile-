@@ -51,3 +51,30 @@ export const getMyOrders = async (req: AuthRequest, res: Response) => {
     });
   }
 };
+
+// 3. Lấy chi tiết 1 đơn hàng: GET /api/orders/:id
+export const getOrderById = async (req: AuthRequest, res: Response) => {
+  try {
+    if (!req.user?.id) {
+      return res.status(401).json({ success: false, message: "Bạn chưa đăng nhập" });
+    }
+
+    const orderId = String(req.params.id || "").trim();
+    if (!orderId) {
+      return res.status(400).json({ success: false, message: "Mã đơn hàng không hợp lệ" });
+    }
+
+    const result = await orderService.getOrderById(req.user.id, orderId);
+    if (result.success) {
+      return res.status(200).json(result);
+    } else {
+      return res.status(404).json(result);
+    }
+  } catch (error) {
+    console.error("BACKEND ERROR:", error);
+    return res.status(500).json({
+      success: false,
+      message: (error as Error).message || "Lỗi máy chủ",
+    });
+  }
+};

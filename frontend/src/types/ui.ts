@@ -66,10 +66,8 @@ export interface Banner {
   id: string;
   title: string;
   subtitle?: string | null;
-  imageUrl?: string;
-  image_url?: string;
+  imageUrl: string;
   linkUrl?: string | null;
-  link_url?: string | null;
   position?: string;
   sortOrder?: number;
   isActive?: boolean;

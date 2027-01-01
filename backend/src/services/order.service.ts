@@ -108,6 +108,20 @@ class OrderService {
       data: orders,
     };
   }
+
+  // 3. Lấy chi tiết 1 đơn hàng của người dùng hiện tại
+  async getOrderById(userId: string, orderId: string) {
+    const order = await prisma.order.findFirst({
+      where: { id: orderId, userId },
+      include: { items: true },
+    });
+
+    if (order) {
+      return { success: true, data: order };
+    } else {
+      return { success: false, message: "Không tìm thấy đơn hàng" };
+    }
+  }
 }
 
 export default new OrderService();

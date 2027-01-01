@@ -5,6 +5,7 @@ import { checkoutSchema } from "@/utils/checkout-validation";
 import {
   createOrderApi,
   getMyOrdersApi,
+  getOrderByIdApi,
   type CreateOrderPayload,
 } from "@/services/order.service";
 import type { Order } from "@/types";
@@ -70,5 +71,28 @@ export const getMyOrdersAction = async (): Promise<Order[]> => {
   } catch (error) {
     console.error("Lỗi getMyOrdersAction:", error);
     return [];
+  }
+};
+
+/** 3. Lấy chi tiết 1 đơn hàng theo id */
+export const getOrderByIdAction = async (
+  orderId: string,
+): Promise<Order | null> => {
+  try {
+    const cookieStore = await cookies();
+    const accessToken = cookieStore.get("accessToken")?.value;
+    if (!accessToken) {
+      return null;
+    }
+
+    const res = await getOrderByIdApi(accessToken, orderId);
+    if (res.success && res.data) {
+      return res.data;
+    } else {
+      return null;
+    }
+  } catch (error) {
+    console.error("Lỗi getOrderByIdAction:", error);
+    return null;
   }
 };
